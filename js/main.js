@@ -2,6 +2,9 @@
 (function () {
   "use strict";
 
+  /* --- disable context menu (right click) --- */
+  document.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+
   /* --- sticky header --- */
   var header = document.getElementById("siteHeader");
   var toTop = document.getElementById("toTop");
@@ -53,17 +56,35 @@
 
   /* --- hero monitoring panel: live data --- */
   var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (!reduceMotion) {
-    var hpLine = document.getElementById("hpLine");
-    var hpArea = document.getElementById("hpArea");
-    var hpPoint = document.getElementById("hpPoint");
-    var hpPing = document.getElementById("hpPing");
-    var hpTempLabel = document.getElementById("hpTempLabel");
-    var hpUpdated = document.getElementById("hpUpdated");
-    var kpiTemp = document.querySelector('[data-kpi="temp"]');
-    var kpiHum = document.querySelector('[data-kpi="hum"]');
-    var kpiPress = document.querySelector('[data-kpi="press"]');
-    if (hpLine && hpArea) {
+  var hpLine = document.getElementById("hpLine");
+  var hpArea = document.getElementById("hpArea");
+  var hpPoint = document.getElementById("hpPoint");
+  var hpPing = document.getElementById("hpPing");
+  var hpTempLabel = document.getElementById("hpTempLabel");
+  var hpUpdated = document.getElementById("hpUpdated");
+  var kpiTemp = document.querySelector('[data-kpi="temp"]');
+  var kpiHum = document.querySelector('[data-kpi="hum"]');
+  var kpiPress = document.querySelector('[data-kpi="press"]');
+  if (hpLine && hpArea) {
+    /* линия рисуется по реальной длине пути: pathLength в мобильном Safari не поддерживается */
+    if (!reduceMotion && typeof hpLine.getTotalLength === "function") {
+      var hpLen = 0;
+      try { hpLen = hpLine.getTotalLength(); } catch (err) { hpLen = 0; }
+      if (hpLen > 0) {
+        var hpDash = Math.ceil(hpLen * 1.2);
+        hpLine.style.strokeDasharray = hpDash + "px";
+        hpLine.style.strokeDashoffset = hpDash + "px";
+        hpLine.classList.add("is-draw");
+        /* страховка: если анимация штриха не сработала, показываем линию целиком */
+        setTimeout(function () {
+          if (parseFloat(getComputedStyle(hpLine).strokeDashoffset) > 1) {
+            hpLine.style.strokeDasharray = "";
+            hpLine.style.strokeDashoffset = "0";
+          }
+        }, 2800);
+      }
+    }
+    {
       var hpXs = [0, 30, 62, 94, 128, 160, 196, 232, 268, 320];
       var hpCur = [68, 58, 62, 46, 54, 36, 40, 24, 30, 14];
       var tempVal = 22.4, humVal = 58, pressVal = 1.42;
@@ -80,6 +101,8 @@
         if (hpPing) hpPing.setAttribute("cy", arr[7].toFixed(1));
       };
       var animateHp = function (target) {
+        /* при reduced-motion данные обновляются мгновенно, без движения графика */
+        if (reduceMotion) { hpCur = target.slice(); renderHp(hpCur); return; }
         var from = hpCur.slice();
         var dur = 700, t0 = null, settled = false;
         var finish = function () {
@@ -103,7 +126,7 @@
         setTimeout(finish, dur + 250);
       };
       var bumpKpi = function (el) {
-        if (!el) return;
+        if (!el || reduceMotion) return;
         var card = el.closest(".hp-kpi");
         if (!card) return;
         card.classList.remove("is-bump");
