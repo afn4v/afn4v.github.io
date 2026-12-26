@@ -38,24 +38,70 @@
   });
 
   /* --- counters --- */
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var counters = document.querySelectorAll(".stat-num");
-  counters.forEach(function (el) {
+  var runCounter = function (el) {
     var target = parseInt(el.getAttribute("data-target"), 10);
-    var dur = 1400, t0 = null;
-    /* fallback: значение всегда показывается, если rAF заморожен */
-    setTimeout(function () { el.textContent = String(target); }, dur + 200);
+    if (isNaN(target)) return;
+    if (reduceMotion) { el.textContent = String(target); return; }
+    var dur = 1400, t0 = null, settled = false;
+    var finish = function () {
+      if (settled) return;
+      settled = true;
+      el.textContent = String(target);
+    };
+    el.textContent = "0";
     function step(ts) {
+      if (settled) return;
       if (!t0) t0 = ts;
       var p = Math.min((ts - t0) / dur, 1);
       el.textContent = String(Math.round(target * p));
       if (p < 1) requestAnimationFrame(step);
-      else el.textContent = String(target);
+      else finish();
     }
     requestAnimationFrame(step);
-  });
+    /* fallback: значение всегда показывается, если rAF заморожен */
+    setTimeout(finish, dur + 250);
+  };
+  if (counters.length) {
+    var statsRoot = document.querySelector(".hero-stats") || counters[0];
+    if (reduceMotion || !("IntersectionObserver" in window)) {
+      counters.forEach(runCounter);
+    } else {
+      var countersStarted = false;
+      var countersResponded = false;
+      var startCounters = function () {
+        if (countersStarted) return;
+        countersStarted = true;
+        counters.forEach(runCounter);
+      };
+      var statsObserver = new IntersectionObserver(function (entries, observer) {
+        countersResponded = true;
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            startCounters();
+            observer.disconnect();
+          } else {
+            /* блок ещё вне экрана — держим стартовый ноль, чтобы не мигнуло итоговое число */
+            counters.forEach(function (el) { el.textContent = "0"; });
+          }
+        });
+      }, { threshold: 0.25 });
+      statsObserver.observe(statsRoot);
+      /* страховка: если IntersectionObserver вообще не ответил, возвращаем итоговые значения */
+      setTimeout(function () {
+        if (!countersResponded && !countersStarted) {
+          countersStarted = true;
+          statsObserver.disconnect();
+          counters.forEach(function (el) {
+            el.textContent = el.getAttribute("data-target") || el.textContent;
+          });
+        }
+      }, 2000);
+    }
+  }
 
   /* --- hero monitoring panel: live data --- */
-  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var hpLine = document.getElementById("hpLine");
   var hpArea = document.getElementById("hpArea");
   var hpPoint = document.getElementById("hpPoint");
@@ -67,6 +113,7 @@
   var kpiPress = document.querySelector('[data-kpi="press"]');
   if (hpLine && hpArea) {
     /* линия рисуется по реальной длине пути: pathLength в мобильном Safari не поддерживается */
+    var hpIntroReady = false;
     if (!reduceMotion && typeof hpLine.getTotalLength === "function") {
       var hpLen = 0;
       try { hpLen = hpLine.getTotalLength(); } catch (err) { hpLen = 0; }
@@ -74,15 +121,53 @@
         var hpDash = Math.ceil(hpLen * 1.2);
         hpLine.style.strokeDasharray = hpDash + "px";
         hpLine.style.strokeDashoffset = hpDash + "px";
-        hpLine.classList.add("is-draw");
-        /* страховка: если анимация штриха не сработала, показываем линию целиком */
-        setTimeout(function () {
-          if (parseFloat(getComputedStyle(hpLine).strokeDashoffset) > 1) {
-            hpLine.style.strokeDasharray = "";
-            hpLine.style.strokeDashoffset = "0";
-          }
-        }, 2800);
+        hpArea.style.opacity = "0";
+        hpIntroReady = true;
       }
+    }
+    var hpIntroStarted = false;
+    var startHpIntro = function () {
+      if (hpIntroStarted) return;
+      hpIntroStarted = true;
+      if (!hpIntroReady) { hpArea.style.opacity = ""; return; }
+      hpLine.classList.add("is-draw");
+      hpArea.classList.add("is-draw");
+      /* страховка: если анимация штриха не сработала, показываем линию и заливку целиком */
+      setTimeout(function () {
+        if (parseFloat(getComputedStyle(hpLine).strokeDashoffset) > 1) {
+          hpLine.style.strokeDasharray = "";
+          hpLine.style.strokeDashoffset = "0";
+        }
+        if (parseFloat(getComputedStyle(hpArea).opacity) < 0.99) {
+          hpArea.style.opacity = "1";
+        }
+      }, 4200);
+    };
+    var heroPanel = document.querySelector(".hero-panel");
+    if (reduceMotion || !hpIntroReady || !heroPanel || !("IntersectionObserver" in window)) {
+      startHpIntro();
+    } else {
+      var hpIntroObserved = false;
+      var hpObserver = new IntersectionObserver(function (entries, observer) {
+        hpIntroObserved = true;
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            startHpIntro();
+            observer.disconnect();
+          }
+        });
+      }, { threshold: 0.2 });
+      hpObserver.observe(heroPanel);
+      /* страховка: если IntersectionObserver не ответил, показываем статичный график */
+      setTimeout(function () {
+        if (!hpIntroObserved && !hpIntroStarted) {
+          hpObserver.disconnect();
+          hpIntroStarted = true;
+          hpLine.style.strokeDasharray = "";
+          hpLine.style.strokeDashoffset = "0";
+          hpArea.style.opacity = "1";
+        }
+      }, 2000);
     }
     {
       var hpXs = [0, 30, 62, 94, 128, 160, 196, 232, 268, 320];
