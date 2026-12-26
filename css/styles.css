@@ -140,7 +140,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   color: var(--accent); background: rgba(74,222,128,.07); border: 1px solid rgba(74,222,128,.26);
   padding: .42rem .85rem; border-radius: 18px; margin-bottom: 1.5rem; line-height: 1.55;
 }
-.hero-kicker i { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px rgba(74,222,128,.18); margin-right: .55rem; vertical-align: middle; }
+.hero-kicker i { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px rgba(74,222,128,.18); margin-right: .55rem; vertical-align: middle; vertical-align: calc(0.5cap - 3px); }
 .hero-title {
   font-size: clamp(2.5rem, 5vw, 3.7rem);
   line-height: 1.04; font-weight: 800; letter-spacing: -.04em; color: var(--ink);
