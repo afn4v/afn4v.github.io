@@ -220,8 +220,9 @@ a, button, summary, .btn, .filter-chip, .carousel-btn, .nav-toggle, .to-top { -w
 
 /* ----- strip ----- */
 .strip { border-bottom: 1px solid var(--line); background: var(--bg-2); }
-.strip-inner { display: flex; justify-content: center; flex-wrap: wrap; gap: .5rem 1.1rem; align-items: center; padding: 1.05rem 0; font-size: .72rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.strip-inner { --strip-gap: 1.1rem; display: flex; justify-content: center; flex-wrap: wrap; gap: .5rem var(--strip-gap); align-items: center; padding: 1.05rem 0; font-size: .72rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
 .strip-label { color: var(--ink); opacity: .8; }
+.strip-item { display: inline-flex; align-items: center; gap: var(--strip-gap); white-space: nowrap; }
 .strip-sep { color: var(--accent); }
 
 /* ----- sections ----- */
@@ -454,9 +455,8 @@ a.contact-value:hover { color: var(--accent); }
   .stat-label { font-size: .67rem; line-height: 1.35; margin-top: .28rem; overflow-wrap: break-word; }
   .hero-note { margin-top: 1rem; padding: .55rem .75rem; border-left: 2px solid var(--accent); border-radius: 0 10px 10px 0; background: rgba(74,222,128,.045); font-size: .76rem; line-height: 1.5; }
   .services-grid, .trust-grid, .team-grid, .projects-grid, .process-steps, .form-row, .contact-list { grid-template-columns: 1fr; }
-  .strip-inner { gap: .45rem .8rem; font-size: .64rem; }
+  .strip-inner { --strip-gap: .55rem; gap: .45rem var(--strip-gap); font-size: .64rem; }
   .strip-label { flex: 0 0 100%; text-align: center; }
-  .strip-sep { display: none; }
   .project-foot { flex-direction: column; align-items: flex-start; gap: .8rem; }
   .project-foot .btn { width: 100%; }
   .reviews-head { margin-bottom: 1.8rem; }
@@ -473,6 +473,10 @@ a.contact-value:hover { color: var(--accent); }
   .hp-kpi-value { font-size: 1.05rem; }
   .faq-item summary { font-size: .93rem; padding: .95rem 1.05rem; }
   .faq-body { padding: 0 1.05rem 1.05rem; }
+}
+@media (max-width: 510px) {
+  .strip-item--features { flex: 0 0 100%; justify-content: center; }
+  .strip-item--features .strip-sep--between { display: none; }
 }
 @media (max-width: 480px) {
   .hero-title { font-size: clamp(2rem, 10vw, 2.5rem); }
