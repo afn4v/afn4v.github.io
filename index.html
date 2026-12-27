@@ -12,7 +12,7 @@
 <meta property="og:description" content="Инженерная команда: автоматика на готовых платах Arduino, ESP32 и Raspberry Pi. Прошивка, сборка в корпусах для РЭА и пластиковых шкафах. Климат-контроль, мониторинг, управление зданиями и освещением.">
 <meta name="twitter:card" content="summary">
 <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
-<link rel="stylesheet" href="css/styles.css?v=6">
+<link rel="stylesheet" href="css/styles.css?v=7">
 </head>
 <body>
 
@@ -105,7 +105,10 @@
             <path class="hp-area" id="hpArea" d="M0 68 L30 58 L62 62 L94 46 L128 54 L160 36 L196 40 L232 24 L268 30 L320 14 L320 92 L0 92 Z" fill="url(#hpFill)"/>
             <path class="hp-line" id="hpLine" d="M0 68 L30 58 L62 62 L94 46 L128 54 L160 36 L196 40 L232 24 L268 30 L320 14"
                   fill="none" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            <circle class="hp-ping" id="hpPing" cx="232" cy="24" r="9" fill="none" stroke="rgba(74,222,128,.35)" stroke-width="1.5"/>
+            <circle class="hp-ping" id="hpPing" cx="232" cy="24" r="4" fill="none" stroke="rgba(74,222,128,.45)" stroke-width="1.5">
+              <animate attributeName="r" values="4;19" dur="2.4s" repeatCount="indefinite"/>
+              <animate attributeName="opacity" values=".85;0" dur="2.4s" repeatCount="indefinite"/>
+            </circle>
             <circle class="hp-point" id="hpPoint" cx="232" cy="24" r="4" fill="#4ade80"/>
           </svg>
           <span class="hp-scan"></span>
@@ -663,6 +666,6 @@
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
 </button>
 
-<script src="js/main.js?v=5"></script>
+<script src="js/main.js?v=6"></script>
 </body>
 </html>

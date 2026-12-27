@@ -43,7 +43,6 @@
   var runCounter = function (el) {
     var target = parseInt(el.getAttribute("data-target"), 10);
     if (isNaN(target)) return;
-    if (reduceMotion) { el.textContent = String(target); return; }
     var dur = 1400, t0 = null, settled = false;
     var finish = function () {
       if (settled) return;
@@ -65,7 +64,7 @@
   };
   if (counters.length) {
     var statsRoot = document.querySelector(".hero-stats") || counters[0];
-    if (reduceMotion || !("IntersectionObserver" in window)) {
+    if (!("IntersectionObserver" in window)) {
       counters.forEach(runCounter);
     } else {
       var countersStarted = false;
@@ -86,7 +85,7 @@
             counters.forEach(function (el) { el.textContent = "0"; });
           }
         });
-      }, { threshold: 0.25 });
+      }, { threshold: 0.4 });
       statsObserver.observe(statsRoot);
       /* страховка: если IntersectionObserver вообще не ответил, возвращаем итоговые значения */
       setTimeout(function () {
@@ -114,7 +113,7 @@
   if (hpLine && hpArea) {
     /* линия рисуется по реальной длине пути: pathLength в мобильном Safari не поддерживается */
     var hpIntroReady = false;
-    if (!reduceMotion && typeof hpLine.getTotalLength === "function") {
+    if (typeof hpLine.getTotalLength === "function") {
       var hpLen = 0;
       try { hpLen = hpLine.getTotalLength(); } catch (err) { hpLen = 0; }
       if (hpLen > 0) {
@@ -144,7 +143,8 @@
       }, 4200);
     };
     var heroPanel = document.querySelector(".hero-panel");
-    if (reduceMotion || !hpIntroReady || !heroPanel || !("IntersectionObserver" in window)) {
+    var hpChart = document.querySelector(".hp-chart") || heroPanel;
+    if (!hpIntroReady || !hpChart || !("IntersectionObserver" in window)) {
       startHpIntro();
     } else {
       var hpIntroObserved = false;
@@ -156,8 +156,8 @@
             observer.disconnect();
           }
         });
-      }, { threshold: 0.2 });
-      hpObserver.observe(heroPanel);
+      }, { threshold: 0.4 });
+      hpObserver.observe(hpChart);
       /* страховка: если IntersectionObserver не ответил, показываем статичный график */
       setTimeout(function () {
         if (!hpIntroObserved && !hpIntroStarted) {
@@ -186,8 +186,6 @@
         if (hpPing) hpPing.setAttribute("cy", arr[7].toFixed(1));
       };
       var animateHp = function (target) {
-        /* при reduced-motion данные обновляются мгновенно, без движения графика */
-        if (reduceMotion) { hpCur = target.slice(); renderHp(hpCur); return; }
         var from = hpCur.slice();
         var dur = 700, t0 = null, settled = false;
         var finish = function () {
@@ -211,12 +209,14 @@
         setTimeout(finish, dur + 250);
       };
       var bumpKpi = function (el) {
-        if (!el || reduceMotion) return;
+        if (!el) return;
         var card = el.closest(".hp-kpi");
         if (!card) return;
         card.classList.remove("is-bump");
         void card.offsetWidth;
         card.classList.add("is-bump");
+        clearTimeout(card._bumpTimer);
+        card._bumpTimer = setTimeout(function () { card.classList.remove("is-bump"); }, 700);
       };
       var feedStates = [
         { el: "hpState1", led: "hpLed1", states: [["активен", true], ["ожидание", false], ["цикл 45 с", true]] },
