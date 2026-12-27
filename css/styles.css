@@ -450,7 +450,14 @@ a.contact-value:hover { color: var(--accent); }
   .project-foot .btn { width: 100%; }
   .reviews-head { margin-bottom: 1.8rem; }
   .review-card { flex-basis: 100%; }
-  .footer-grid { grid-template-columns: 1fr; gap: 1.8rem; }
+  .footer-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+  .footer-brand p { margin-top: .55rem; }
+  .footer-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1rem; }
+  .footer-nav .footer-title { grid-column: 1 / -1; margin-bottom: .5rem; }
+  .footer-nav a { padding: .3rem 0; font-size: .86rem; }
+  .footer-contacts { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem .5rem; }
+  .footer-contacts .footer-title { flex: 0 0 100%; margin-bottom: .1rem; }
+  .footer-contacts a, .footer-contacts .footer-static { display: inline-flex; align-items: center; padding: .46rem .7rem; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); font-size: .82rem; line-height: 1.2; white-space: nowrap; }
   .footer-bottom { flex-direction: column; }
   .hp-kpi-value { font-size: 1.05rem; }
   .faq-item summary { font-size: .93rem; padding: .95rem 1.05rem; }
