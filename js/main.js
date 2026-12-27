@@ -16,7 +16,7 @@
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
   if (toTop) toTop.addEventListener("click", function () {
-    window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+    window.scrollTo({ top: 0, behavior: "smooth" });
   });
 
   /* --- mobile menu --- */
@@ -43,10 +43,6 @@
   var runCounter = function (el) {
     var target = parseInt(el.getAttribute("data-target"), 10);
     if (isNaN(target)) return;
-    if (reduceMotion) {
-      el.textContent = String(target);
-      return;
-    }
     var dur = 1400, t0 = null, settled = false;
     var finish = function () {
       if (settled) return;
@@ -117,7 +113,7 @@
   if (hpLine && hpArea) {
     /* линия рисуется по реальной длине пути: pathLength в мобильном Safari не поддерживается */
     var hpIntroReady = false;
-    if (!reduceMotion && typeof hpLine.getTotalLength === "function") {
+    if (typeof hpLine.getTotalLength === "function") {
       var hpLen = 0;
       try { hpLen = hpLine.getTotalLength(); } catch (err) { hpLen = 0; }
       if (hpLen > 0) {
@@ -190,11 +186,6 @@
         if (hpPing) hpPing.setAttribute("cy", arr[7].toFixed(1));
       };
       var animateHp = function (target) {
-        if (reduceMotion) {
-          hpCur = target.slice();
-          renderHp(hpCur);
-          return;
-        }
         var from = hpCur.slice();
         var dur = 700, t0 = null, settled = false;
         var finish = function () {
@@ -218,7 +209,7 @@
         setTimeout(finish, dur + 250);
       };
       var bumpKpi = function (el) {
-        if (!el || reduceMotion) return;
+        if (!el) return;
         var card = el.closest(".hp-kpi");
         if (!card) return;
         card.classList.remove("is-bump");
@@ -349,7 +340,7 @@
       if (fieldMessage && !fieldMessage.value.trim()) {
         fieldMessage.value = "Здравствуйте! Интересует «" + name + "». Пожалуйста, рассчитайте стоимость.";
       }
-      form.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+      document.getElementById("contacts").scrollIntoView({ behavior: "smooth" });
       setTimeout(function () {
         var nameInput = document.getElementById("fieldName");
         if (nameInput) nameInput.focus({ preventScroll: true });

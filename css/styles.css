@@ -205,7 +205,7 @@ a, button, summary, .btn, .filter-chip, .carousel-btn, .nav-toggle, .to-top { -w
 @keyframes areaIn { from { opacity: 0; } to { opacity: 1; } }
 .hp-ping { pointer-events: none; }
 .hp-point { filter: drop-shadow(0 0 6px rgba(74,222,128,.8)); }
-.hp-scan { position: absolute; top: 0; bottom: 0; left: 0; width: 20%; pointer-events: none; background: linear-gradient(90deg, transparent, rgba(74,222,128,.05) 50%, rgba(74,222,128,.16) 88%, rgba(74,222,128,.34)); transform: translate3d(-120%,0,0); animation: scanX 4.8s ease-in-out infinite; will-change: transform; }
+.hp-scan { position: absolute; top: 0; bottom: 0; left: 0; width: 22%; pointer-events: none; background: linear-gradient(90deg, transparent, rgba(74,222,128,.07) 55%, rgba(74,222,128,.20) 94%, rgba(74,222,128,.40)); transform: translate3d(-120%,0,0); animation: scanX 4.8s ease-in-out infinite; will-change: transform; }
 @keyframes scanX { 0% { transform: translate3d(-120%,0,0); } 72%, 100% { transform: translate3d(430%,0,0); } }
 .hp-val { font-weight: inherit; display: inline-block; transition: color .35s ease; }
 .hp-kpi.is-bump { border-color: rgba(74,222,128,.4); background: rgba(74,222,128,.07); }
@@ -416,8 +416,6 @@ a.contact-value:hover { color: var(--accent); }
   .hero-kicker, .hero-title, .hero-sub, .hero-actions, .hero-checks, .hero-stats, .hero-panel { animation: fadeIn .45s ease both; animation-delay: 0s; }
   .hero::before, .hero::after { animation: none; }
   .svc-card, .trust-card, .project-card, .process-step, .review-card, .carousel-btn, .btn, .to-top { transition: none; }
-  .hp-scan, .hp-ping { display: none; }
-  .hp-line.is-draw, .hp-area.is-draw, .hp-kpi.is-bump .hp-val, .hp-status i { animation: none; }
 }
 
 /* ----- responsive ----- */
