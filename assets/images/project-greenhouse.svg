@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Дашборд климат-контроля теплицы">
+  <defs>
+    <linearGradient id="ghBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#101a17"/><stop offset="1" stop-color="#080b10"/></linearGradient>
+    <linearGradient id="ghArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4ade80" stop-opacity=".32"/><stop offset="1" stop-color="#4ade80" stop-opacity="0"/></linearGradient>
+    <radialGradient id="ghGlow" cx="82%" cy="18%" r="60%"><stop offset="0" stop-color="#4ade80" stop-opacity=".18"/><stop offset="1" stop-color="#4ade80" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#ghBg)"/>
+  <rect width="640" height="360" fill="url(#ghGlow)"/>
+  <g stroke="#ffffff" stroke-opacity=".04"><path d="M0 60h640M0 120h640M0 180h640M0 240h640M0 300h640M80 0v360M160 0v360M240 0v360M320 0v360M400 0v360M480 0v360M560 0v360"/></g>
+  <rect x="28" y="28" width="228" height="126" rx="14" fill="#0d1118" stroke="#ffffff" stroke-opacity=".1"/>
+  <text x="46" y="56" font-family="Segoe UI, Arial, sans-serif" font-size="12" letter-spacing="2" fill="#9aa3b2">ТЕМПЕРАТУРА</text>
+  <text x="46" y="116" font-family="Segoe UI, Arial, sans-serif" font-size="52" font-weight="700" fill="#f2f4f8">24.6<tspan font-size="20" fill="#9aa3b2"> °C</tspan></text>
+  <circle cx="222" cy="76" r="7" fill="#4ade80"/>
+  <rect x="28" y="172" width="110" height="74" rx="12" fill="#0d1118" stroke="#ffffff" stroke-opacity=".1"/>
+  <text x="44" y="196" font-family="Segoe UI, Arial, sans-serif" font-size="10" letter-spacing="1.5" fill="#9aa3b2">ВЛАЖН.</text>
+  <text x="44" y="226" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="700" fill="#4ade80">61%</text>
+  <rect x="146" y="172" width="110" height="74" rx="12" fill="#0d1118" stroke="#ffffff" stroke-opacity=".1"/>
+  <text x="162" y="196" font-family="Segoe UI, Arial, sans-serif" font-size="10" letter-spacing="1.5" fill="#9aa3b2">ПОЛИВ</text>
+  <text x="162" y="224" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#f2f4f8">активен</text>
+  <circle cx="162" cy="236" r="4" fill="#4ade80"/>
+  <rect x="28" y="264" width="228" height="68" rx="12" fill="#0b0f15" stroke="#ffffff" stroke-opacity=".08"/>
+  <text x="44" y="288" font-family="Segoe UI, Arial, sans-serif" font-size="10" letter-spacing="1.5" fill="#9aa3b2">ПРОВЕТРИВАНИЕ</text>
+  <rect x="44" y="302" width="152" height="7" rx="3.5" fill="#ffffff" fill-opacity=".08"/>
+  <rect x="44" y="302" width="96" height="7" rx="3.5" fill="#4ade80"/>
+  <text x="210" y="311" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#4ade80">63%</text>
+  <rect x="284" y="28" width="328" height="304" rx="16" fill="#0b0f15" stroke="#ffffff" stroke-opacity=".1"/>
+  <text x="306" y="60" font-family="Segoe UI, Arial, sans-serif" font-size="11" letter-spacing="1.8" fill="#9aa3b2">ПОКАЗАТЕЛИ ЗА СУТКИ</text>
+  <g stroke="#ffffff" stroke-opacity=".06"><path d="M306 112h284M306 164h284M306 216h284M306 268h284"/></g>
+  <path d="M306 276 L338 256 L370 260 L402 226 L434 234 L466 198 L498 206 L530 170 L562 180 L590 146 L590 302 L306 302 Z" fill="url(#ghArea)"/>
+  <path d="M306 276 L338 256 L370 260 L402 226 L434 234 L466 198 L498 206 L530 170 L562 180 L590 146" fill="none" stroke="#4ade80" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="530" cy="170" r="6" fill="#4ade80"/>
+  <circle cx="530" cy="170" r="13" fill="none" stroke="#4ade80" stroke-opacity=".4"/>
+  <text x="306" y="319" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#6b7382">00:00</text>
+  <text x="438" y="319" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#6b7382">12:00</text>
+  <text x="565" y="319" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#6b7382">24:00</text>
+</svg>

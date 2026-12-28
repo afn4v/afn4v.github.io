@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Статус отправки заявки — EDENTEK</title>
+<meta name="description" content="Статус отправки заявки на сайте EDENTEK.">
+<meta name="theme-color" content="#07090c">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+<link rel="stylesheet" href="css/styles.css?v=27">
+</head>
+<body class="page-stretch status-success">
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="index.html" aria-label="EDENTEK — на главную">
+      <img class="logo-mark" src="assets/images/logo.svg" width="32" height="32" alt="">
+      <span class="logo-text"><span class="brand-a">EDEN</span><span class="brand-b">TEK</span></span>
+    </a>
+    <a class="btn btn-ghost" href="index.html" style="margin-left: auto;">На главную</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="section status-section">
+    <div class="container">
+      <div class="status-box" id="statusBox">
+        <div class="status-icon" id="statusIcon" aria-hidden="true">✓</div>
+        <p class="section-kicker" id="statusKicker">Статус заявки</p>
+        <h1 class="section-title" id="statusTitle">Заявка успешно отправлена</h1>
+        <p class="section-lead" id="statusText">Спасибо! Мы получили вашу заявку и свяжемся с вами в течение рабочего дня.</p>
+        <div class="status-actions">
+          <a class="btn btn-primary btn-lg" href="index.html?reset=form">Вернуться на главную</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer site-footer--compact">
+  <div class="container footer-bottom">
+    <span>© 2026 EDENTEK. Все права защищены.</span>
+    <a class="text-link" href="index.html?reset=form">Вернуться на сайт</a>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var status = "error";
+  try { status = new URLSearchParams(window.location.search).get("status") || "error"; } catch (err) { status = "error"; }
+  var ok = status === "success";
+  document.body.classList.toggle("status-success", ok);
+  document.body.classList.toggle("status-error", !ok);
+  var icon = document.getElementById("statusIcon");
+  var title = document.getElementById("statusTitle");
+  var text = document.getElementById("statusText");
+  document.title = (ok ? "Заявка отправлена" : "Ошибка отправки") + " — EDENTEK";
+  if (ok) {
+    if (icon) icon.textContent = "✓";
+    if (title) title.textContent = "Заявка успешно отправлена";
+    if (text) text.textContent = "Спасибо! Мы получили вашу заявку и свяжемся с вами в течение рабочего дня.";
+  } else {
+    if (icon) icon.textContent = "!";
+    if (title) title.textContent = "Не удалось отправить заявку";
+    if (text) text.textContent = "Проверьте соединение и попробуйте отправить форму ещё раз. Если ошибка повторяется — напишите нам на afn4v@mail.ru или позвоните по телефону +7 (991) 110-92-75.";
+  }
+})();
+</script>
+</body>
+</html>

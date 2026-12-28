@@ -10,11 +10,49 @@
 <meta property="og:locale" content="ru_RU">
 <meta property="og:title" content="EDENTEK — разработка автоматики под ключ на Arduino, ESP32 и Raspberry Pi">
 <meta property="og:description" content="Инженерная команда: автоматика на готовых платах Arduino, ESP32 и Raspberry Pi. Прошивка, сборка в корпусах для РЭА и пластиковых шкафах. Климат-контроль, мониторинг, управление зданиями и освещением.">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="assets/images/og-image.jpg">
+<meta property="og:image:alt" content="EDENTEK — инженерная автоматика на Arduino, ESP32 и Raspberry Pi">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="assets/images/og-image.jpg">
 <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
-<link rel="stylesheet" href="css/styles.css?v=11">
+<link rel="preload" href="assets/fonts/inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/styles.css?v=27">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "EDENTEK",
+  "description": "Разработка автоматики под ключ на Arduino, ESP32 и Raspberry Pi: прошивка, сборка в корпусах, настройка.",
+  "email": "afn4v@mail.ru",
+  "telephone": "+7-991-110-92-75",
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+7-991-110-92-75",
+    "email": "afn4v@mail.ru",
+    "contactType": "customer service",
+    "availableLanguage": "Russian"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type":"Question","name":"Сколько стоит автоматизация под ключ?","acceptedAnswer":{"@type":"Answer","text":"Стоимость зависит от задачи и комплектации. Готовые решения — от 32 000 ₽; после уточнения требований подготовим смету в течение 2–3 дней."}},
+    {"@type":"Question","name":"Что входит в стоимость «под ключ»?","acceptedAnswer":{"@type":"Answer","text":"Техзадание, подбор готовых плат и модулей, прошивка, сборка в корпусе и настройка — вы получаете готовое устройство, а не набор комплектующих."}},
+    {"@type":"Question","name":"Вы делаете монтаж на объекте?","acceptedAnswer":{"@type":"Answer","text":"Нет, монтаж на объекте заказчика мы не выполняем. Передаём готовое устройство: плата прошита, электроника смонтирована в корпус для РЭА или пластиковый шкаф, остаётся подключить питание и датчики согласно инструкции."}},
+    {"@type":"Question","name":"Вы разрабатываете собственные платы и схемы?","acceptedAnswer":{"@type":"Answer","text":"Нет. Мы работаем с готовыми платами контроллеров Arduino, ESP32 и Raspberry Pi, серийными датчиками и модулями. Наша задача — прошивка, сборка в корпусе и настройка."}},
+    {"@type":"Question","name":"На каких платформах вы работаете?","acceptedAnswer":{"@type":"Answer","text":"Arduino, ESP32/ESP8266 и Raspberry Pi. Подбираем платформу под задачу, подключаем датчики, реле, HMI и интерфейсы связи."}},
+    {"@type":"Question","name":"Сколько занимает реализация проекта?","acceptedAnswer":{"@type":"Answer","text":"Сроки зависят от объёма работ. После согласования техзадания и сметы фиксируем график и сообщаем точные даты этапов."}},
+    {"@type":"Question","name":"Что с гарантией и поддержкой?","acceptedAnswer":{"@type":"Answer","text":"12 месяцев гарантии на оборудование и работы, круглосуточная поддержка и обновления прошивки после запуска."}},
+    {"@type":"Question","name":"Как начать работу?","acceptedAnswer":{"@type":"Answer","text":"Оставьте заявку в форме ниже или позвоните нам: обсудим задачу, уточним требования и подготовим смету."}}
+  ]
+}
+</script>
 </head>
-<body>
+<body class="has-mobile-cta">
 
 <a class="skip-link" href="#main">Перейти к содержимому</a>
 
@@ -28,6 +66,7 @@
     <nav class="main-nav" id="mainNav" aria-label="Основная навигация">
       <a href="#services">Сферы</a>
       <a href="#projects">Платформы</a>
+      <a href="#process">Процесс</a>
       <a href="#team">Команда</a>
       <a href="#reviews">Отзывы</a>
       <a href="#faq">Вопросы</a>
@@ -50,6 +89,7 @@
   <a href="#contacts">Контакты</a>
   <a class="btn btn-primary" href="#contacts">Запросить расчёт</a>
 </div>
+<div class="mobile-menu-backdrop" id="menuBackdrop" hidden></div>
 
 <main id="main">
 
@@ -61,7 +101,7 @@
       <h1 class="hero-title">Автоматизация инженерных систем <em>под ключ</em></h1>
       <p class="hero-sub">Разрабатываем и собираем устройства автоматики на базе Arduino, ESP32 и Raspberry Pi.</p>
       <div class="hero-actions">
-        <a class="btn btn-primary btn-lg" href="#contacts">Получить расчёт</a>
+        <a class="btn btn-primary btn-lg" href="#contacts">Запросить расчёт</a>
         <a class="btn btn-ghost btn-lg" href="#projects">Смотреть решения</a>
       </div>
       <ul class="hero-checks">
@@ -69,12 +109,6 @@
         <li>Готовые платы и модули</li>
         <li>Прошивка и сборка в корпусе</li>
       </ul>
-      <div class="hero-stats">
-        <div class="stat"><span class="stat-num" data-target="5">5</span><span class="stat-label">реализованных проектов</span></div>
-        <div class="stat"><span class="stat-num" data-target="8">8</span><span class="stat-label">сфер применения</span></div>
-        <div class="stat"><span class="stat-num" data-target="12">12</span><span class="stat-label">месяцев гарантии</span></div>
-      </div>
-      <p class="hero-note">Мы молодая команда — поэтому реализованных проектов немного.</p>
     </div>
 
     <div class="hero-panel" aria-hidden="true">
@@ -88,7 +122,7 @@
         <div class="hp-kpi"><span class="hp-kpi-label">Давл.</span><span class="hp-kpi-value"><b class="hp-val" data-kpi="press">1.42</b><small>бар</small></span></div>
       </div>
       <div class="hp-chart">
-        <div class="hp-chart-head"><span>Показатели за сутки</span><span id="hpTempLabel">22.4 °C</span></div>
+        <div class="hp-chart-head"><span>Показатели за сутки · пример</span><span id="hpTempLabel">22.4 °C</span></div>
         <div class="hp-chart-wrap">
           <svg viewBox="0 0 320 92" preserveAspectRatio="none">
             <defs>
@@ -120,6 +154,17 @@
         <span class="hp-feed-item"><i class="hp-led" id="hpLed3"></i>Связь <b id="hpState3">Wi-Fi</b></span>
       </div>
       <div class="hp-foot"><span>12 датчиков</span><span id="hpUpdated">Обновлено только что</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== STATS ===== -->
+<section class="stats-band" aria-label="Показатели в цифрах">
+  <div class="container">
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num" data-target="5">5</span><span class="stat-label">реализованных проектов</span></div>
+      <div class="stat"><span class="stat-num" data-target="8">8</span><span class="stat-label">сфер применения</span></div>
+      <div class="stat"><span class="stat-num" data-target="12">12</span><span class="stat-label">месяцев гарантии</span></div>
     </div>
   </div>
 </section>
@@ -267,6 +312,14 @@
       <p class="section-lead">Примеры типовых заказов. В стоимость входят техзадание, подбор готовых плат и модулей, прошивка, сборка в корпусе и настройка.</p>
     </div>
 
+    <ul class="project-included" aria-label="Что входит в стоимость">
+      <li>Техзадание и смета</li>
+      <li>Платы и модули</li>
+      <li>Прошивка</li>
+      <li>Сборка в корпусе</li>
+      <li>Настройка</li>
+    </ul>
+
     <div class="filter-bar" role="group" aria-label="Фильтр по платформе">
       <button class="filter-chip is-active" data-filter="all" aria-pressed="true">Все</button>
       <button class="filter-chip" data-filter="arduino" aria-pressed="false">Arduino</button>
@@ -277,6 +330,10 @@
     <div class="projects-grid" id="projectsGrid">
 
       <article class="project-card" data-platform="esp32">
+        <div class="project-visual">
+          <img src="assets/images/project-greenhouse.svg" width="640" height="360" alt="" loading="lazy">
+          <span class="popular-badge" title="Чаще всего заказывают">Хит</span>
+        </div>
         <div class="project-meta">
           <span class="platform-badge">ESP32</span>
           <span class="visual-label">Теплица · полив</span>
@@ -288,49 +345,58 @@
             <li>Датчики SHT31 + реле</li><li>Wi-Fi + Telegram-бот</li><li>Дашборд на ESP32</li>
           </ul>
           <div class="project-foot">
-            <span class="price">45 000 ₽ <small>под ключ</small></span>
-            <button class="btn btn-outline" data-request="Система климат-контроля теплицы" type="button">Запросить</button>
+            <span class="price">85 000 ₽ <small>под ключ</small></span>
+            <button class="btn btn-outline" data-request="Система климат-контроля теплицы" type="button">Запросить расчёт</button>
           </div>
         </div>
       </article>
 
-      <article class="project-card" data-platform="arduino">
+      <article class="project-card" data-platform="esp32">
+        <div class="project-visual">
+          <img src="assets/images/project-water-intake.svg?v=2" width="640" height="360" alt="" loading="lazy">
+        </div>
         <div class="project-meta">
-          <span class="platform-badge">Arduino</span>
-          <span class="visual-label">Освещение</span>
+          <span class="platform-badge">ESP32</span>
+          <span class="visual-label">Водозабор</span>
         </div>
         <div class="project-body">
-          <h3>Контроллер освещения помещений</h3>
-          <p>Управление освещением по таймеру и датчику движения, диммирование, сценарии «утро/вечер», индикация на ЖК-дисплее.</p>
+          <h3>Водозаборные сооружения: скважины и насосные установки</h3>
+          <p>Система для мониторинга и управления скважинами и резервуарами, а также дашборд для машиниста насосных установок: уровень воды, давление, расход и состояние насосов.</p>
           <ul class="project-features">
-            <li>Датчик PIR</li><li>До 8 зон освещения</li><li>ЖК-дисплей</li>
+            <li>ESP32-контроллеры скважин</li><li>Уровень и давление</li><li>Дашборд машиниста</li>
           </ul>
           <div class="project-foot">
-            <span class="price">28 000 ₽ <small>под ключ</small></span>
-            <button class="btn btn-outline" data-request="Контроллер освещения помещений" type="button">Запросить</button>
+            <span class="price">240 000 ₽ <small>под ключ</small></span>
+            <button class="btn btn-outline" data-request="Система мониторинга и управления скважинами" type="button">Запросить расчёт</button>
           </div>
         </div>
       </article>
 
       <article class="project-card" data-platform="raspberry">
+        <div class="project-visual">
+          <img src="assets/images/project-monitoring.svg" width="640" height="360" alt="" loading="lazy">
+        </div>
         <div class="project-meta">
           <span class="platform-badge">Raspberry Pi</span>
           <span class="visual-label">Мониторинг</span>
         </div>
         <div class="project-body">
           <h3>Система мониторинга и дашборда</h3>
-          <p>Сбор данных с датчиков через Raspberry Pi, хранение в истории, веб-дашборд с графиками и уведомлениями в Slack/email.</p>
+          <p>Сбор данных с датчиков через Raspberry Pi, хранение в истории, веб-дашборд с графиками и уведомлениями в Telegram и VK.</p>
           <ul class="project-features">
-            <li>Исторические графики</li><li>Email/Slack-оповещения</li><li>Автозагрузка</li>
+            <li>Исторические графики</li><li>Telegram/VK-оповещения</li><li>Автозагрузка</li>
           </ul>
           <div class="project-foot">
-            <span class="price">65 000 ₽ <small>под ключ</small></span>
-            <button class="btn btn-outline" data-request="Система мониторинга и дашборда" type="button">Запросить</button>
+            <span class="price">120 000 ₽ <small>под ключ</small></span>
+            <button class="btn btn-outline" data-request="Система мониторинга и дашборда" type="button">Запросить расчёт</button>
           </div>
         </div>
       </article>
 
       <article class="project-card" data-platform="arduino">
+        <div class="project-visual">
+          <img src="assets/images/project-irrigation.svg" width="640" height="360" alt="" loading="lazy">
+        </div>
         <div class="project-meta">
           <span class="platform-badge">Arduino</span>
           <span class="visual-label">Полив</span>
@@ -342,13 +408,16 @@
             <li>Датчик влажности почвы</li><li>Управление насосом</li><li>Влагомер + реле</li>
           </ul>
           <div class="project-foot">
-            <span class="price">22 000 ₽ <small>под ключ</small></span>
-            <button class="btn btn-outline" data-request="Автополив огорода и сада" type="button">Запросить</button>
+            <span class="price">32 000 ₽ <small>под ключ</small></span>
+            <button class="btn btn-outline" data-request="Автополив огорода и сада" type="button">Запросить расчёт</button>
           </div>
         </div>
       </article>
 
       <article class="project-card" data-platform="raspberry">
+        <div class="project-visual">
+          <img src="assets/images/project-security.svg" width="640" height="360" alt="" loading="lazy">
+        </div>
         <div class="project-meta">
           <span class="platform-badge">Raspberry Pi</span>
           <span class="visual-label">Безопасность</span>
@@ -360,13 +429,16 @@
             <li>Датчик движения PIR</li><li>GSM-модуль</li><li>Запись на SD/NVR</li>
           </ul>
           <div class="project-foot">
-            <span class="price">85 000 ₽ <small>под ключ</small></span>
-            <button class="btn btn-outline" data-request="Система контроля и охраны" type="button">Запросить</button>
+            <span class="price">130 000 ₽ <small>под ключ</small></span>
+            <button class="btn btn-outline" data-request="Система контроля и охраны" type="button">Запросить расчёт</button>
           </div>
         </div>
       </article>
 
       <article class="project-card" data-platform="esp32">
+        <div class="project-visual">
+          <img src="assets/images/project-thermostat.svg" width="640" height="360" alt="" loading="lazy">
+        </div>
         <div class="project-meta">
           <span class="platform-badge">ESP32</span>
           <span class="visual-label">Термостат</span>
@@ -378,8 +450,8 @@
             <li>Датчик DS18B20</li><li>Wi-Fi + приложение</li><li>Эконом-режим</li>
           </ul>
           <div class="project-foot">
-            <span class="price">35 000 ₽ <small>под ключ</small></span>
-            <button class="btn btn-outline" data-request="Интеллектуальный термостат" type="button">Запросить</button>
+            <span class="price">55 000 ₽ <small>под ключ</small></span>
+            <button class="btn btn-outline" data-request="Интеллектуальный термостат" type="button">Запросить расчёт</button>
           </div>
         </div>
       </article>
@@ -398,24 +470,32 @@
     </div>
     <ol class="process-steps">
       <li class="process-step">
-        <span class="step-num">01</span>
-        <h3>Заявка и техзадание</h3>
-        <p>Описываете задачу — мы уточняем требования и готовим смету в течение 2–3 дней.</p>
+        <div class="process-step-inner">
+          <span class="step-num">01</span>
+          <h3>Заявка и техзадание</h3>
+          <p>Описываете задачу — мы уточняем требования и готовим смету в течение 2–3 дней.</p>
+        </div>
       </li>
       <li class="process-step">
-        <span class="step-num">02</span>
-        <h3>Подбор плат и прошивка</h3>
-        <p>Подбираем готовые платы, датчики и модули, разрабатываем прошивку и тестируем прототип.</p>
+        <div class="process-step-inner">
+          <span class="step-num">02</span>
+          <h3>Подбор плат и прошивка</h3>
+          <p>Подбираем готовые платы, датчики и модули, разрабатываем прошивку и тестируем прототип.</p>
+        </div>
       </li>
       <li class="process-step">
-        <span class="step-num">03</span>
-        <h3>Сборка в корпусе</h3>
-        <p>Монтируем электронику в корпус для РЭА или пластиковый шкаф, настраиваем и передаём готовое устройство с инструкцией.</p>
+        <div class="process-step-inner">
+          <span class="step-num">03</span>
+          <h3>Сборка в корпусе</h3>
+          <p>Монтируем электронику в корпус для РЭА или пластиковый шкаф, настраиваем и передаём готовое устройство с инструкцией.</p>
+        </div>
       </li>
       <li class="process-step">
-        <span class="step-num">04</span>
-        <h3>Гарантия и поддержка</h3>
-        <p>12 месяцев гарантии, круглосуточная поддержка, обновления прошивки и данных.</p>
+        <div class="process-step-inner">
+          <span class="step-num">04</span>
+          <h3>Гарантия и поддержка</h3>
+          <p>12 месяцев гарантии, круглосуточная поддержка, обновления прошивки и данных.</p>
+        </div>
       </li>
     </ol>
   </div>
@@ -465,6 +545,7 @@
       </article>
       -->
     </div>
+    <p class="team-note">Мы молодая команда — реализованных проектов немного.</p>
   </div>
 </section>
 
@@ -514,6 +595,8 @@
       </figure>
       </div>
     </div>
+    <div class="reviews-dots" id="reviewsDots" role="group" aria-label="Навигация по отзывам"></div>
+    <p class="reviews-hint">Свайпните, чтобы посмотреть другие отзывы</p>
   </div>
 </section>
 
@@ -528,7 +611,7 @@
     <div class="faq-list">
       <details class="faq-item">
         <summary>Сколько стоит автоматизация под ключ?</summary>
-        <div class="faq-body"><p>Стоимость зависит от задачи и комплектации. Готовые решения — от 22 000 ₽; после уточнения требований подготовим смету в течение 2–3 дней.</p></div>
+        <div class="faq-body"><p>Стоимость зависит от задачи и комплектации. Готовые решения — от 32 000 ₽; после уточнения требований подготовим смету в течение 2–3 дней.</p></div>
       </details>
       <details class="faq-item">
         <summary>Что входит в стоимость «под ключ»?</summary>
@@ -579,20 +662,22 @@
           <a class="contact-value" href="tel:+79911109275">+7 (991) 110-92-75</a>
         </li>
       </ul>
-      <p class="form-demo-note">Форма работает в демо-режиме: чтобы оставить заявку, звоните по указанному номеру.</p>
+      <p class="form-demo-note">Отвечаем в течение рабочего дня. Если удобнее — напишите на почту или позвоните.</p>
     </div>
 
-    <form class="contact-form" id="contactForm" novalidate>
+    <form class="contact-form" id="contactForm" action="/api/contact" method="post" data-endpoint="/api/contact" novalidate>
+      <!-- Данные отправляются POST-запросом (JSON) на сервер по адресу из data-endpoint.
+           После успешной или неуспешной отправки открывается status.html?status=success|error. -->
       <div class="form-row">
         <div class="field">
           <label for="fieldName">Имя *</label>
-          <input type="text" id="fieldName" name="name" autocomplete="name" placeholder="Иван Петров" required>
-          <span class="field-error" id="errName" aria-live="polite"></span>
+          <input type="text" id="fieldName" name="name" autocomplete="name" placeholder="Иван Петров" required aria-describedby="errName">
+          <span class="field-error" id="errName" role="alert" aria-live="polite"></span>
         </div>
         <div class="field">
           <label for="fieldPhone">Телефон или email *</label>
-          <input type="text" id="fieldPhone" name="phone" autocomplete="tel" placeholder="+7 … или email" required>
-          <span class="field-error" id="errPhone" aria-live="polite"></span>
+          <input type="text" id="fieldPhone" name="phone" autocomplete="tel" placeholder="+7 … или email" required aria-describedby="errPhone">
+          <span class="field-error" id="errPhone" role="alert" aria-live="polite"></span>
         </div>
       </div>
       <div class="field">
@@ -600,11 +685,11 @@
         <select id="fieldModel" name="model">
           <option value="">— выберите —</option>
           <option>Система климат-контроля теплицы</option>
-          <option>Контроллер освещения помещений</option>
           <option>Система мониторинга и дашборда</option>
           <option>Автополив огорода и сада</option>
           <option>Система контроля и охраны</option>
           <option>Интеллектуальный термостат</option>
+          <option>Система мониторинга и управления скважинами</option>
           <option>Другое</option>
         </select>
       </div>
@@ -612,10 +697,15 @@
         <label for="fieldMessage">Описание задачи</label>
         <textarea id="fieldMessage" name="message" rows="4" placeholder="Например: нужна система климат-контроля для теплицы площадью 200 м²…"></textarea>
       </div>
+      <div class="field field-consent">
+        <label class="consent-label" for="fieldConsent">
+          <input type="checkbox" id="fieldConsent" name="consent" required aria-describedby="errConsent">
+          <span>Согласен на обработку персональных данных и принимаю <a href="privacy.html" target="_blank" rel="noopener">политику конфиденциальности</a></span>
+        </label>
+        <span class="field-error" id="errConsent" role="alert" aria-live="polite"></span>
+      </div>
       <button class="btn btn-primary btn-lg form-submit" type="submit">Отправить заявку</button>
-      <p class="form-success" id="formSuccess" hidden role="status">
-        Спасибо! Заявка принята. Мы свяжемся с вами в течение рабочего дня.
-      </p>
+      <p class="form-note">Форма работает в демо-режиме.</p>
     </form>
   </div>
 </section>
@@ -631,6 +721,7 @@
         <span class="logo-text"><span class="brand-a">EDEN</span><span class="brand-b">TEK</span></span>
       </div>
       <p>Инженерная автоматика на готовых платах Arduino, ESP32 и Raspberry Pi.</p>
+      <p class="footer-privacy"><a href="privacy.html">Политика конфиденциальности</a></p>
     </div>
     <nav class="footer-col footer-nav" aria-label="Разделы сайта">
       <span class="footer-title">Разделы</span>
@@ -654,10 +745,15 @@
   </div>
 </footer>
 
+<div class="mobile-cta" id="mobileCta">
+  <a class="btn btn-primary" href="#contacts">Запросить расчёт</a>
+  <a class="btn btn-ghost" href="tel:+79911109275" aria-label="Позвонить нам">Позвонить</a>
+</div>
+
 <button class="to-top" id="toTop" type="button" aria-label="Наверх" hidden>
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
 </button>
 
-<script src="js/main.js?v=8"></script>
+<script src="js/main.js?v=13"></script>
 </body>
 </html>

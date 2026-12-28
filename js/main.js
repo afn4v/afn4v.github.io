@@ -2,9 +2,6 @@
 (function () {
   "use strict";
 
-  /* --- disable context menu (right click) --- */
-  document.addEventListener("contextmenu", function (e) { e.preventDefault(); });
-
   /* --- sticky header --- */
   var header = document.getElementById("siteHeader");
   var toTop = document.getElementById("toTop");
@@ -22,10 +19,22 @@
   /* --- mobile menu --- */
   var navToggle = document.getElementById("navToggle");
   var mobileMenu = document.getElementById("mobileMenu");
+  var menuBackdrop = document.getElementById("menuBackdrop");
+  var lastFocused = null;
   function setMenu(open) {
     navToggle.setAttribute("aria-expanded", String(open));
     navToggle.setAttribute("aria-label", open ? "Закрыть меню" : "Открыть меню");
     mobileMenu.hidden = !open;
+    document.body.classList.toggle("menu-open", open);
+    if (menuBackdrop) menuBackdrop.hidden = !open;
+    if (open) {
+      lastFocused = document.activeElement;
+      var firstLink = mobileMenu.querySelector("a, button");
+      if (firstLink) firstLink.focus({ preventScroll: true });
+    } else if (lastFocused && typeof lastFocused.focus === "function") {
+      lastFocused.focus({ preventScroll: true });
+      lastFocused = null;
+    }
   }
   navToggle.addEventListener("click", function () {
     setMenu(navToggle.getAttribute("aria-expanded") !== "true");
@@ -33,9 +42,56 @@
   mobileMenu.querySelectorAll("a").forEach(function (link) {
     link.addEventListener("click", function () { setMenu(false); });
   });
+  if (menuBackdrop) menuBackdrop.addEventListener("click", function () { setMenu(false); });
   document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && !mobileMenu.hidden) setMenu(false);
+    if (mobileMenu.hidden) return;
+    if (e.key === "Escape") { setMenu(false); return; }
+    if (e.key === "Tab") {
+      var items = [navToggle].concat(Array.prototype.slice.call(mobileMenu.querySelectorAll("a, button")));
+      items = items.filter(function (el) { return el.offsetParent !== null; });
+      if (!items.length) return;
+      var first = items[0], last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
   });
+  window.addEventListener("resize", function () {
+    if (window.innerWidth > 900 && !mobileMenu.hidden) setMenu(false);
+  });
+
+  /* --- scrollspy: активный раздел в навигации --- */
+  var navLinks = document.querySelectorAll('.main-nav a[href^="#"], .mobile-menu a[href^="#"]');
+  var spySections = Array.prototype.slice.call(document.querySelectorAll("main section[id]"));
+  function setActiveNav(id) {
+    navLinks.forEach(function (link) {
+      var on = link.getAttribute("href") === "#" + id;
+      link.classList.toggle("is-active", on);
+      if (on) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+  }
+  function updateSpy() {
+    if (!spySections.length) return;
+    var current = spySections[0].id;
+    for (var i = 0; i < spySections.length; i++) {
+      if (spySections[i].getBoundingClientRect().top <= 150) current = spySections[i].id;
+    }
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+      current = spySections[spySections.length - 1].id;
+    }
+    setActiveNav(current);
+  }
+  var mobileCtaTop = document.getElementById("mobileCta");
+  var contactsTopSection = document.getElementById("contacts");
+  function updateMobileCta() {
+    if (!mobileCtaTop || !contactsTopSection) return;
+    var rect = contactsTopSection.getBoundingClientRect();
+    mobileCtaTop.hidden = rect.top < window.innerHeight * 0.92 && rect.bottom > 0;
+  }
+  window.addEventListener("scroll", function () { updateSpy(); updateMobileCta(); }, { passive: true });
+  window.addEventListener("resize", function () { updateSpy(); updateMobileCta(); });
+  updateSpy();
+  updateMobileCta();
 
   /* --- counters --- */
   var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -43,6 +99,7 @@
   var runCounter = function (el) {
     var target = parseInt(el.getAttribute("data-target"), 10);
     if (isNaN(target)) return;
+    if (reduceMotion) { el.textContent = String(target); return; }
     var dur = 1400, t0 = null, settled = false;
     var finish = function () {
       if (settled) return;
@@ -128,7 +185,12 @@
     var startHpIntro = function () {
       if (hpIntroStarted) return;
       hpIntroStarted = true;
-      if (!hpIntroReady) { hpArea.style.opacity = ""; return; }
+      if (reduceMotion || !hpIntroReady) {
+        hpLine.style.strokeDasharray = "";
+        hpLine.style.strokeDashoffset = "0";
+        hpArea.style.opacity = "1";
+        return;
+      }
       hpLine.classList.add("is-draw");
       hpArea.classList.add("is-draw");
       /* страховка: если анимация штриха не сработала, показываем линию и заливку целиком */
@@ -235,6 +297,7 @@
         });
       };
       var tickHp = function () {
+        if (document.hidden) return;
         animateHp(hpCur.map(function (v) {
           var next = v + (Math.random() * 16 - 8);
           return Math.max(16, Math.min(72, next));
@@ -250,12 +313,14 @@
         lastUpdate = Date.now();
         if (hpUpdated) hpUpdated.textContent = "Обновлено только что";
       };
-      setInterval(tickHp, 3200);
-      setInterval(function () {
-        if (!hpUpdated) return;
-        var s = Math.floor((Date.now() - lastUpdate) / 1000);
-        hpUpdated.textContent = s < 1 ? "Обновлено только что" : "Обновлено " + s + " сек назад";
-      }, 1000);
+      if (!reduceMotion) {
+        setInterval(tickHp, 3200);
+        setInterval(function () {
+          if (!hpUpdated || document.hidden) return;
+          var s = Math.floor((Date.now() - lastUpdate) / 1000);
+          hpUpdated.textContent = s < 1 ? "Обновлено только что" : "Обновлено " + s + " сек назад";
+        }, 1000);
+      }
     }
   }
 
@@ -264,12 +329,43 @@
   var rvPrev = document.getElementById("reviewsPrev");
   var rvNext = document.getElementById("reviewsNext");
   var rvTrack = document.getElementById("reviewsTrack");
+  var rvDots = document.getElementById("reviewsDots");
+  var rvCards = rvTrack ? rvTrack.querySelectorAll(".review-card") : [];
   if (rvViewport && rvPrev && rvNext && rvTrack) {
+    if (rvDots && rvCards.length) {
+      rvCards.forEach(function (card, index) {
+        var dot = document.createElement("button");
+        dot.type = "button";
+        dot.setAttribute("aria-label", "Отзыв " + (index + 1));
+        dot.addEventListener("click", function () {
+          var left = card.getBoundingClientRect().left - rvTrack.getBoundingClientRect().left + rvViewport.scrollLeft;
+          rvViewport.scrollTo({ left: left, behavior: reduceMotion ? "auto" : "smooth" });
+          if (!reduceMotion) {
+            setTimeout(function () {
+              if (Math.abs(rvViewport.scrollLeft - left) > 2) {
+                rvViewport.scrollLeft = left;
+                rvSync();
+              }
+            }, 700);
+          }
+        });
+        rvDots.appendChild(dot);
+      });
+    }
     var rvSync = function () {
       var max = Math.max(0, rvViewport.scrollWidth - rvViewport.clientWidth);
       var noScroll = max <= 2;
       rvPrev.disabled = noScroll || rvViewport.scrollLeft <= 2;
       rvNext.disabled = noScroll || rvViewport.scrollLeft >= max - 2;
+      if (rvDots) {
+        rvDots.hidden = noScroll;
+        var active = Math.round(rvViewport.scrollLeft / rvStep());
+        rvDots.querySelectorAll("button").forEach(function (dot, index) {
+          var on = index === active;
+          dot.classList.toggle("is-active", on);
+          dot.setAttribute("aria-pressed", String(on));
+        });
+      }
     };
     var rvStep = function () {
       var card = rvTrack.querySelector(".review-card");
@@ -296,8 +392,6 @@
     if (window.ResizeObserver) new ResizeObserver(rvSync).observe(rvViewport);
     rvSync();
     setTimeout(rvSync, 400);
-    /* страховка: в фоновой вкладке resize/ResizeObserver могут не сработать */
-    setInterval(rvSync, 1200);
   }
 
   /* --- project filter --- */
@@ -340,23 +434,65 @@
       if (fieldMessage && !fieldMessage.value.trim()) {
         fieldMessage.value = "Здравствуйте! Интересует «" + name + "». Пожалуйста, рассчитайте стоимость.";
       }
-      document.getElementById("contacts").scrollIntoView({ behavior: "smooth" });
+      document.getElementById("contacts").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
       setTimeout(function () {
         var nameInput = document.getElementById("fieldName");
         if (nameInput) nameInput.focus({ preventScroll: true });
-      }, 600);
+      }, reduceMotion ? 50 : 600);
     });
   });
 
   /* --- contact form --- */
   var nameInput = document.getElementById("fieldName");
   var phoneInput = document.getElementById("fieldPhone");
-  var formSuccess = document.getElementById("formSuccess");
+  var consentInput = document.getElementById("fieldConsent");
+  var FORM_ENDPOINT = form ? (form.getAttribute("data-endpoint") || "/api/contact") : "/api/contact";
+  var FORM_RESET_KEY = "edentek.form.reset";
 
   function setError(input, errEl, msg) {
     if (errEl) errEl.textContent = msg || "";
-    input.setAttribute("aria-invalid", msg ? "true" : "false");
+    if (input) input.setAttribute("aria-invalid", msg ? "true" : "false");
   }
+
+  function resetFormFields() {
+    if (form) form.reset();
+    [nameInput, phoneInput, consentInput].forEach(function (input) {
+      if (input) input.setAttribute("aria-invalid", "false");
+    });
+    ["errName", "errPhone", "errConsent"].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.textContent = "";
+    });
+  }
+
+  function consumeFormReset() {
+    var shouldReset = false;
+    try {
+      if (sessionStorage.getItem(FORM_RESET_KEY) === "1") shouldReset = true;
+    } catch (err) { /* sessionStorage недоступен */ }
+    try {
+      if (new URLSearchParams(window.location.search).get("reset") === "form") shouldReset = true;
+    } catch (err) { /* URLSearchParams недоступен */ }
+    if (!shouldReset) return;
+    resetFormFields();
+    try { sessionStorage.removeItem(FORM_RESET_KEY); } catch (err) { /* ignore */ }
+    try {
+      if (window.history && history.replaceState && window.location.search) {
+        history.replaceState(null, "", window.location.pathname + window.location.hash);
+      }
+    } catch (err) { /* file:// может запрещать replaceState */ }
+  }
+
+  function goToStatus(status) {
+    try { sessionStorage.setItem(FORM_RESET_KEY, "1"); } catch (err) { /* ignore */ }
+    resetFormFields();
+    window.location.href = "status.html?status=" + encodeURIComponent(status);
+  }
+
+  consumeFormReset();
+  window.addEventListener("pageshow", function (e) {
+    if (e.persisted) consumeFormReset();
+  });
 
   function validate() {
     var ok = true;
@@ -378,6 +514,12 @@
     } else {
       setError(phoneInput, document.getElementById("errPhone"), "");
     }
+    if (consentInput && !consentInput.checked) {
+      setError(consentInput, document.getElementById("errConsent"), "Нужно согласие на обработку персональных данных.");
+      ok = false;
+    } else if (consentInput) {
+      setError(consentInput, document.getElementById("errConsent"), "");
+    }
     return ok;
   }
 
@@ -386,31 +528,46 @@
       setError(input, document.getElementById(input.id === "fieldName" ? "errName" : "errPhone"), "");
     });
   });
+  if (consentInput) {
+    consentInput.addEventListener("change", function () {
+      setError(consentInput, document.getElementById("errConsent"), "");
+    });
+  }
 
   form.addEventListener("submit", function (e) {
     e.preventDefault();
-    if (!validate()) {
-      if (formSuccess) formSuccess.hidden = true;
-      return;
-    }
+    if (!validate()) return;
     var payload = {
       name: nameInput.value.trim(),
       phone: phoneInput.value.trim(),
       model: fieldModel ? fieldModel.value : "",
       message: fieldMessage ? fieldMessage.value.trim() : "",
+      consent: true,
       at: new Date().toISOString()
     };
-    try {
-      var prev = JSON.parse(localStorage.getItem("edentek.leads") || "[]");
-      prev.push(payload);
-      localStorage.setItem("edentek.leads", JSON.stringify(prev));
-    } catch (err) { /* localStorage недоступен — игнорируем */ }
-    if (formSuccess) formSuccess.hidden = false;
     var submitBtn = form.querySelector("button[type=submit]");
     if (submitBtn) {
-      submitBtn.textContent = "Заявка отправлена";
-      setTimeout(function () { if (submitBtn) submitBtn.textContent = "Отправить заявку"; }, 5000);
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Отправляем…";
     }
+    if (!window.fetch) {
+      goToStatus("error");
+      return;
+    }
+    fetch(FORM_ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify(payload)
+    }).then(function (res) {
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      return res;
+    }).then(function () {
+      goToStatus("success");
+    }).catch(function () {
+      goToStatus("error");
+    });
   });
+
+  updateMobileCta();
 
 })();
