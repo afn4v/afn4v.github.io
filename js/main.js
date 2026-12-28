@@ -56,7 +56,7 @@
     }
   });
   window.addEventListener("resize", function () {
-    if (window.innerWidth > 900 && !mobileMenu.hidden) setMenu(false);
+    if (window.innerWidth > 1024 && !mobileMenu.hidden) setMenu(false);
   });
 
   /* --- scrollspy: активный раздел в навигации --- */
@@ -108,7 +108,6 @@
   updateMobileCta();
 
   /* --- counters --- */
-  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var counters = document.querySelectorAll(".stat-num");
   var parseCounterValue = function (value) {
     if (value === null || value === undefined) return null;
@@ -134,7 +133,6 @@
     if (!counter) return;
     var target = counter.target;
     var suffix = counter.suffix;
-    if (reduceMotion) { el.textContent = String(target) + suffix; return; }
     var dur = 1400, t0 = null, settled = false;
     var finish = function () {
       if (settled) return;
@@ -224,7 +222,7 @@
     var startHpIntro = function () {
       if (hpIntroStarted) return;
       hpIntroStarted = true;
-      if (reduceMotion || !hpIntroReady) {
+      if (!hpIntroReady) {
         hpLine.style.strokeDasharray = "";
         hpLine.style.strokeDashoffset = "0";
         hpArea.style.opacity = "1";
@@ -352,14 +350,12 @@
         lastUpdate = Date.now();
         if (hpUpdated) hpUpdated.textContent = "Обновлено только что";
       };
-      if (!reduceMotion) {
-        setInterval(tickHp, 3200);
-        setInterval(function () {
-          if (!hpUpdated || document.hidden) return;
-          var s = Math.floor((Date.now() - lastUpdate) / 1000);
-          hpUpdated.textContent = s < 1 ? "Обновлено только что" : "Обновлено " + s + " сек назад";
-        }, 1000);
-      }
+      setInterval(tickHp, 3200);
+      setInterval(function () {
+        if (!hpUpdated || document.hidden) return;
+        var s = Math.floor((Date.now() - lastUpdate) / 1000);
+        hpUpdated.textContent = s < 1 ? "Обновлено только что" : "Обновлено " + s + " сек назад";
+      }, 1000);
     }
   }
 
@@ -378,15 +374,13 @@
         dot.setAttribute("aria-label", "Отзыв " + (index + 1));
         dot.addEventListener("click", function () {
           var left = card.getBoundingClientRect().left - rvTrack.getBoundingClientRect().left + rvViewport.scrollLeft;
-          rvViewport.scrollTo({ left: left, behavior: reduceMotion ? "auto" : "smooth" });
-          if (!reduceMotion) {
-            setTimeout(function () {
-              if (Math.abs(rvViewport.scrollLeft - left) > 2) {
-                rvViewport.scrollLeft = left;
-                rvSync();
-              }
-            }, 700);
-          }
+          rvViewport.scrollTo({ left: left, behavior: "smooth" });
+          setTimeout(function () {
+            if (Math.abs(rvViewport.scrollLeft - left) > 2) {
+              rvViewport.scrollLeft = left;
+              rvSync();
+            }
+          }, 700);
         });
         rvDots.appendChild(dot);
       });
@@ -415,7 +409,7 @@
     var rvScroll = function (dir) {
       var start = rvViewport.scrollLeft;
       var delta = dir * rvStep();
-      rvViewport.scrollBy({ left: delta, behavior: reduceMotion ? "auto" : "smooth" });
+      rvViewport.scrollBy({ left: delta, behavior: "smooth" });
       /* fallback: если плавная прокрутка не сработала (фоновая вкладка, старый браузер) */
       setTimeout(function () {
         if (Math.abs(rvViewport.scrollLeft - start) < 2) {
@@ -528,11 +522,11 @@
       if (fieldMessage && !fieldMessage.value.trim()) {
         fieldMessage.value = "Здравствуйте! Интересует «" + name + "». Пожалуйста, рассчитайте стоимость.";
       }
-      document.getElementById("contacts").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+      document.getElementById("contacts").scrollIntoView({ behavior: "smooth" });
       setTimeout(function () {
         var nameInput = document.getElementById("fieldName");
         if (nameInput) nameInput.focus({ preventScroll: true });
-      }, reduceMotion ? 50 : 600);
+      }, 600);
     });
   });
 
