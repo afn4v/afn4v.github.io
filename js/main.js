@@ -83,13 +83,27 @@
   }
   var mobileCtaTop = document.getElementById("mobileCta");
   var contactsTopSection = document.getElementById("contacts");
+  var siteFooter = document.querySelector(".site-footer");
   function updateMobileCta() {
     if (!mobileCtaTop || !contactsTopSection) return;
     var rect = contactsTopSection.getBoundingClientRect();
-    mobileCtaTop.hidden = rect.top < window.innerHeight * 0.92 && rect.bottom > 0;
+    var footerRect = siteFooter ? siteFooter.getBoundingClientRect() : null;
+    var inContacts = rect.top < window.innerHeight * 0.92 && rect.bottom > 0;
+    var inFooter = footerRect ? footerRect.top < window.innerHeight : false;
+    mobileCtaTop.hidden = inContacts || inFooter;
   }
   window.addEventListener("scroll", function () { updateSpy(); updateMobileCta(); }, { passive: true });
   window.addEventListener("resize", function () { updateSpy(); updateMobileCta(); });
+  if (mobileCtaTop && "IntersectionObserver" in window) {
+    var ctaObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) mobileCtaTop.hidden = true;
+        else updateMobileCta();
+      });
+    }, { threshold: 0.01 });
+    if (contactsTopSection) ctaObserver.observe(contactsTopSection);
+    if (siteFooter) ctaObserver.observe(siteFooter);
+  }
   updateSpy();
   updateMobileCta();
 
@@ -442,6 +456,60 @@
     });
   });
 
+  /* --- services group filter --- */
+  var svcChips = document.querySelectorAll("[data-svc-filter]");
+  var svcCards = document.querySelectorAll(".svc-card");
+  var servicesEmpty = document.getElementById("servicesEmpty");
+  svcChips.forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      svcChips.forEach(function (c) {
+        c.classList.remove("is-active");
+        c.setAttribute("aria-pressed", "false");
+      });
+      chip.classList.add("is-active");
+      chip.setAttribute("aria-pressed", "true");
+      var group = chip.getAttribute("data-svc-filter");
+      var visible = 0;
+      svcCards.forEach(function (card) {
+        var groups = (card.getAttribute("data-groups") || "").split(/\s+/);
+        var show = group === "all" || groups.indexOf(group) !== -1;
+        card.classList.toggle("is-hidden", !show);
+        if (show) visible++;
+      });
+      if (servicesEmpty) servicesEmpty.hidden = visible !== 0;
+    });
+  });
+
+  /* --- contact form tabs --- */
+  var formTabs = document.querySelectorAll(".form-tab");
+  function showFormPanel(name) {
+    if (!formTabs.length) return;
+    formTabs.forEach(function (tab) {
+      var active = tab.id === (name === "callback" ? "tabCallback" : "tabContact");
+      tab.classList.toggle("is-active", active);
+      tab.setAttribute("aria-selected", String(active));
+      tab.setAttribute("tabindex", active ? "0" : "-1");
+    });
+    var contactPanel = document.getElementById("contactPanel");
+    var callbackPanel = document.getElementById("callbackPanel");
+    if (contactPanel) contactPanel.hidden = name === "callback";
+    if (callbackPanel) callbackPanel.hidden = name !== "callback";
+  }
+  formTabs.forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      showFormPanel(tab.id === "tabCallback" ? "callback" : "contact");
+    });
+    tab.addEventListener("keydown", function (e) {
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      e.preventDefault();
+      var nextId = tab.id === "tabContact" ? "tabCallback" : "tabContact";
+      var next = document.getElementById(nextId);
+      if (!next) return;
+      showFormPanel(nextId === "tabCallback" ? "callback" : "contact");
+      next.focus();
+    });
+  });
+
   /* --- request buttons: prefill the form --- */
   var fieldModel = document.getElementById("fieldModel");
   var fieldMessage = document.getElementById("fieldMessage");
@@ -449,6 +517,7 @@
   document.querySelectorAll("[data-request]").forEach(function (btn) {
     btn.addEventListener("click", function () {
       var name = btn.getAttribute("data-request");
+      showFormPanel("contact");
       if (fieldModel) {
         var found = false;
         Array.prototype.forEach.call(fieldModel.options, function (opt) {
@@ -562,12 +631,14 @@
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     if (!validate()) return;
+    var cfg = window.EDENTEK_CONFIG || {};
     var payload = {
       name: nameInput.value.trim(),
       phone: phoneInput.value.trim(),
       model: fieldModel ? fieldModel.value : "",
       message: fieldMessage ? fieldMessage.value.trim() : "",
       consent: true,
+      notifyManager: !!(cfg.forms && cfg.forms.notifyManager),
       at: new Date().toISOString()
     };
     var submitBtn = form.querySelector("button[type=submit]");
@@ -587,11 +658,109 @@
       if (!res.ok) throw new Error("HTTP " + res.status);
       return res;
     }).then(function () {
+      if (window.EDENTEK_TRACK_GOAL) window.EDENTEK_TRACK_GOAL("form");
       goToStatus("success");
     }).catch(function () {
       goToStatus("error");
     });
   });
+
+  /* --- callback form --- */
+  var callbackForm = document.getElementById("callbackForm");
+  if (callbackForm) {
+    var cbName = document.getElementById("cbName");
+    var cbPhone = document.getElementById("cbPhone");
+    var cbConsent = document.getElementById("cbConsent");
+    var cbStatus = document.getElementById("callbackStatus");
+    var CB_ENDPOINT = callbackForm.getAttribute("data-endpoint") || "/api/callback";
+    [cbName, cbPhone].forEach(function (input) {
+      if (!input) return;
+      input.addEventListener("input", function () {
+        setError(input, document.getElementById(input.id === "cbName" ? "errCbName" : "errCbPhone"), "");
+      });
+    });
+    if (cbConsent) {
+      cbConsent.addEventListener("change", function () {
+        setError(cbConsent, document.getElementById("errCbConsent"), "");
+      });
+    }
+    callbackForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var ok = true;
+      if (!cbName || cbName.value.trim().length < 2) {
+        setError(cbName, document.getElementById("errCbName"), "Введите имя (минимум 2 символа).");
+        ok = false;
+      } else {
+        setError(cbName, document.getElementById("errCbName"), "");
+      }
+      var cbPhoneValue = cbPhone ? cbPhone.value.trim() : "";
+      if (!/^\+?[\d\s\-()]{6,}$/.test(cbPhoneValue)) {
+        setError(cbPhone, document.getElementById("errCbPhone"), "Укажите телефон в формате +7 …");
+        ok = false;
+      } else {
+        setError(cbPhone, document.getElementById("errCbPhone"), "");
+      }
+      if (cbConsent && !cbConsent.checked) {
+        setError(cbConsent, document.getElementById("errCbConsent"), "Нужно согласие на обработку персональных данных.");
+        ok = false;
+      } else if (cbConsent) {
+        setError(cbConsent, document.getElementById("errCbConsent"), "");
+      }
+      if (!ok) return;
+      var cfg = window.EDENTEK_CONFIG || {};
+      var submitBtn = callbackForm.querySelector("button[type=submit]");
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Отправляем…";
+      }
+      if (cbStatus) {
+        cbStatus.textContent = "Отправляем…";
+        cbStatus.classList.remove("is-success", "is-error");
+      }
+      var finishCallback = function () {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "Жду звонка";
+        }
+      };
+      if (!window.fetch) {
+        if (cbStatus) {
+          cbStatus.textContent = "Не удалось отправить. Позвоните нам или напишите в Telegram.";
+          cbStatus.classList.add("is-error");
+        }
+        finishCallback();
+        return;
+      }
+      fetch(CB_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify({
+          name: cbName ? cbName.value.trim() : "",
+          phone: cbPhoneValue,
+          consent: true,
+          notifyManager: !!(cfg.forms && cfg.forms.notifyManager),
+          at: new Date().toISOString()
+        })
+      }).then(function (res) {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res;
+      }).then(function () {
+        if (cbStatus) {
+          cbStatus.textContent = "Спасибо! Заявка принята — перезвоним в течение рабочего дня.";
+          cbStatus.classList.add("is-success");
+        }
+        callbackForm.reset();
+        if (window.EDENTEK_TRACK_GOAL) window.EDENTEK_TRACK_GOAL("callback");
+        finishCallback();
+      }).catch(function () {
+        if (cbStatus) {
+          cbStatus.textContent = "Не удалось отправить. Позвоните нам или напишите в Telegram.";
+          cbStatus.classList.add("is-error");
+        }
+        finishCallback();
+      });
+    });
+  }
 
   updateMobileCta();
 

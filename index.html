@@ -10,14 +10,17 @@
 <meta property="og:locale" content="ru_RU">
 <meta property="og:title" content="EDENTEK — разработка автоматики под ключ на Arduino, ESP32 и Raspberry Pi">
 <meta property="og:description" content="Инженерная команда: автоматика на готовых платах Arduino, ESP32 и Raspberry Pi. Прошивка, сборка в корпусах для РЭА и пластиковых шкафах. Климат-контроль, мониторинг, управление зданиями и освещением.">
-<meta property="og:image" content="assets/images/og-image.jpg">
+<meta property="og:url" content="" data-site-url="content" data-site-path="/">
+<meta property="og:image" content="" data-site-url="content" data-site-path="/assets/images/og-image.jpg">
 <meta property="og:image:alt" content="EDENTEK — инженерная автоматика на Arduino, ESP32 и Raspberry Pi">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="assets/images/og-image.jpg">
+<meta name="twitter:image" content="" data-site-url="content" data-site-path="/assets/images/og-image.jpg">
+<meta name="yandex-verification" content="" data-config-content="integrations.yandexWebmasterKey">
+<link rel="canonical" href="" data-site-url="href" data-site-path="/">
 <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
 <link rel="preload" href="assets/fonts/inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/styles.css?v=40">
+<link rel="stylesheet" href="css/styles.css?v=44">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -68,12 +71,13 @@
       <a href="#projects">Платформы</a>
       <a href="#process">Процесс</a>
       <a href="#team">Команда</a>
+      <a href="#cases">Кейсы</a>
       <a href="#reviews">Отзывы</a>
       <a href="#faq">Вопросы</a>
       <a href="#contacts">Контакты</a>
     </nav>
-    <a class="header-phone" href="tel:" data-config-href="phone" data-config="phone"></a>
-    <a class="btn btn-primary header-cta" href="#contacts">Запросить расчёт</a>
+    <a class="header-phone" href="tel:" data-config-href="phone" data-config="phone" data-goal="phone"></a>
+    <a class="btn btn-primary header-cta" href="#contacts" data-goal="cta">Получить смету за 2 дня</a>
     <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mobileMenu" aria-label="Открыть меню">
       <span></span><span></span><span></span>
     </button>
@@ -84,10 +88,15 @@
   <a href="#projects">Платформы</a>
   <a href="#process">Процесс</a>
   <a href="#team">Команда</a>
+  <a href="#cases">Кейсы</a>
   <a href="#reviews">Отзывы</a>
   <a href="#faq">Вопросы</a>
   <a href="#contacts">Контакты</a>
-  <a class="btn btn-primary" href="#contacts">Запросить расчёт</a>
+  <a class="btn btn-primary" href="#contacts" data-goal="cta">Получить смету за 2 дня</a>
+  <div class="mobile-menu-contacts">
+    <a class="btn btn-ghost" href="https://t.me/" data-config-href="telegram" data-goal="telegram" target="_blank" rel="noopener">Telegram</a>
+    <a class="btn btn-ghost" href="https://wa.me/" data-config-href="whatsapp" data-goal="whatsapp" target="_blank" rel="noopener">WhatsApp</a>
+  </div>
 </div>
 <div class="mobile-menu-backdrop" id="menuBackdrop" hidden></div>
 
@@ -101,10 +110,21 @@
     <div class="hero-copy">
       <p class="hero-kicker"><i></i>Инженерная автоматика · Arduino / ESP32 / Raspberry Pi</p>
       <h1 class="hero-title">Автоматизация инженерных систем <em>под ключ</em></h1>
-      <p class="hero-sub">Разрабатываем и собираем устройства автоматики на базе Arduino, ESP32 и Raspberry Pi.</p>
+      <p class="hero-sub">Разрабатываем и собираем устройства автоматики на Arduino, ESP32 и Raspberry Pi. Получите готовое устройство в корпусе, прошивку, инструкцию и гарантию <span data-config="stats.warrantyYears"></span> год. Смета — за 2 дня, типовой проект — за 5–7 дней.</p>
       <div class="hero-actions">
-        <a class="btn btn-primary btn-lg" href="#contacts">Запросить расчёт</a>
+        <a class="btn btn-primary btn-lg" href="#contacts" data-goal="cta">Получить смету за 2 дня</a>
         <a class="btn btn-ghost btn-lg" href="#projects">Смотреть решения</a>
+      </div>
+      <div class="hero-quick" aria-label="Быстрая связь">
+        <a class="quick-link" href="https://t.me/" data-config-href="telegram" data-goal="telegram" target="_blank" rel="noopener" aria-label="Написать в Telegram" title="Telegram">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M21.6 3.4c-.3-.2-.7-.3-1.1-.1L2.9 10.4c-.5.2-.8.7-.8 1.2 0 .5.3.9.8 1.1l4.6 1.6 1.6 5.1c.1.4.4.7.8.8.4.1.8 0 1-.3l2.4-2.4 4.4 3.2c.2.2.5.3.8.3.1 0 .2 0 .3-.1.4-.1.7-.5.8-.9l3.2-15.1c.1-.5-.1-.9-.4-1.2zM9.7 13.4l8.5-6.2-6.7 7.5-.3 2.6-1.5-3.9z"/></svg>
+        </a>
+        <a class="quick-link" href="https://wa.me/" data-config-href="whatsapp" data-goal="whatsapp" target="_blank" rel="noopener" aria-label="Написать в WhatsApp" title="WhatsApp">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.4-1.48-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.44-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51-.17-.01-.37-.01-.57-.01-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.87 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.69.25-1.28.17-1.41-.07-.12-.27-.2-.57-.35M12.05 21.8h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 01-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 012.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0012.05 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.94L.06 24l6.3-1.65a11.88 11.88 0 005.69 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.23-6.17-3.48-8.42z"/></svg>
+        </a>
+        <a class="quick-link" href="https://max.ru/" data-config-href="max" data-goal="max" target="_blank" rel="noopener" aria-label="Написать в MAX" title="MAX">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" aria-hidden="true"><path d="M11.40 2.05 L12.87 2.05 L14.13 2.22 L16.32 2.93 L17.25 3.42 L18.34 4.19 L19.54 5.33 L19.54 5.44 L20.14 6.10 L20.74 7.03 L21.40 8.45 L21.73 9.49 L21.95 10.63 L22.00 12.93 L21.84 14.08 L21.40 15.55 L20.36 17.57 L19.65 18.39 L19.65 18.50 L18.61 19.54 L16.97 20.69 L15.39 21.40 L14.19 21.73 L12.98 21.89 L10.69 21.84 L9.32 21.45 L7.74 20.47 L7.14 21.07 L6.04 21.67 L5.01 21.95 L4.02 21.89 L3.53 21.51 L3.42 21.23 L3.42 20.42 L3.26 19.21 L2.49 16.37 L2.05 13.91 L2.00 10.96 L2.22 9.65 L2.55 8.56 L3.20 7.14 L3.97 5.99 L5.11 4.73 L5.22 4.73 L6.21 3.86 L7.25 3.31 L7.30 3.20 L8.39 2.71 L9.87 2.27Z M11.84 6.92 L10.52 7.14 L9.27 7.74 L8.17 8.78 L7.36 10.25 L6.97 11.89 L6.97 14.35 L7.25 15.88 L7.46 16.54 L7.85 17.08 L8.12 17.08 L8.45 16.92 L9.27 16.15 L10.31 16.70 L11.67 17.03 L12.87 16.97 L13.86 16.70 L15.06 16.04 L15.99 15.17 L16.43 14.57 L16.86 13.64 L17.14 12.27 L17.08 11.18 L16.81 10.20 L16.26 9.16 L15.39 8.17 L14.62 7.63 L13.31 7.08Z"/></svg>
+        </a>
       </div>
       <ul class="hero-checks">
         <li>Гарантия <span data-config="stats.warrantyYears"></span> год</li>
@@ -155,7 +175,7 @@
         <span class="hp-feed-item"><i class="hp-led" id="hpLed2"></i>Климат <b id="hpState2">норма</b></span>
         <span class="hp-feed-item"><i class="hp-led" id="hpLed3"></i>Связь <b id="hpState3">Wi-Fi</b></span>
       </div>
-      <div class="hp-foot"><span>12 датчиков</span><span id="hpUpdated">Обновлено только что</span></div>
+      <div class="hp-foot"><span>12 датчиков</span><span class="hp-demo">демо-данные</span><span id="hpUpdated">Обновлено только что</span></div>
     </div>
   </div>
 </section>
@@ -192,85 +212,105 @@
       <h2 class="section-title">Инженерные решения для процесса</h2>
       <p class="section-lead">Автоматизируем контроль ключевых параметров — температуры, влажности, освещения, движения, давления и расхода — и обеспечиваем гарантийное сопровождение.</p>
     </div>
-    <div class="services-grid">
-      <article class="svc-card">
+    <div class="filter-bar" role="group" aria-label="Фильтр сфер применения">
+      <button class="filter-chip is-active" data-svc-filter="all" aria-pressed="true">Все</button>
+      <button class="filter-chip" data-svc-filter="home" aria-pressed="false">Для дома</button>
+      <button class="filter-chip" data-svc-filter="business" aria-pressed="false">Для бизнеса</button>
+      <button class="filter-chip" data-svc-filter="production" aria-pressed="false">Для производства</button>
+    </div>
+    <div class="services-grid" id="servicesGrid">
+      <article class="svc-card is-key" data-groups="business">
         <div class="svc-top">
           <span class="svc-icon" aria-hidden="true"><img src="assets/images/icon-climate.svg" width="22" height="22" alt=""></span>
+          <span class="svc-key">Популярно</span>
           <span class="svc-num">01</span>
         </div>
         <h3>Климат и теплицы</h3>
         <p>Автоматизация микроклимата теплиц и ферм: температура, влажность, полив, проветривание.</p>
+        <div class="svc-tags"><span>под ключ</span><span>5–7 дней</span></div>
       </article>
-      <article class="svc-card">
+      <article class="svc-card" data-groups="home business">
         <div class="svc-top">
           <span class="svc-icon" aria-hidden="true"><img src="assets/images/icon-lighting.svg" width="22" height="22" alt=""></span>
           <span class="svc-num">02</span>
         </div>
         <h3>Освещение и здания</h3>
         <p>Управление освещением, воротами и вытяжной вентиляцией в зданиях.</p>
+        <div class="svc-tags"><span>под ключ</span></div>
       </article>
-      <article class="svc-card">
+      <article class="svc-card is-key" data-groups="home business production">
         <div class="svc-top">
           <span class="svc-icon" aria-hidden="true"><img src="assets/images/icon-monitoring.svg" width="22" height="22" alt=""></span>
+          <span class="svc-key">Популярно</span>
           <span class="svc-num">03</span>
         </div>
         <h3>Мониторинг</h3>
         <p>Датчики, дашборды и оповещения: протечки, дым, вода, контроль нагрузок.</p>
+        <div class="svc-tags"><span>от 32 000 ₽</span><span>под ключ</span></div>
       </article>
-      <article class="svc-card">
+      <article class="svc-card" data-groups="business production">
         <div class="svc-top">
           <span class="svc-icon" aria-hidden="true"><img src="assets/images/icon-warehouse.svg" width="22" height="22" alt=""></span>
           <span class="svc-num">04</span>
         </div>
         <h3>Склад и производство</h3>
         <p>Учёт запасов, автоматический подсчёт, контроль вибрации и температуры оборудования.</p>
+        <div class="svc-tags"><span>под ключ</span></div>
       </article>
-      <article class="svc-card">
+      <article class="svc-card" data-groups="home business">
         <div class="svc-top">
           <span class="svc-icon" aria-hidden="true"><img src="assets/images/icon-security.svg" width="22" height="22" alt=""></span>
           <span class="svc-num">05</span>
         </div>
         <h3>Безопасность и охрана</h3>
         <p>Датчики движения и открытия, дым, протечки, сирены и GSM/Telegram-оповещения.</p>
+        <div class="svc-tags"><span>от 32 000 ₽</span><span>под ключ</span></div>
       </article>
-      <article class="svc-card">
+      <article class="svc-card" data-groups="home">
         <div class="svc-top">
           <span class="svc-icon" aria-hidden="true"><img src="assets/images/icon-smarthome.svg" width="22" height="22" alt=""></span>
           <span class="svc-num">06</span>
         </div>
         <h3>Умный дом</h3>
         <p>Сценарии освещения, климата и техники: управление со смартфона, расписание и датчики.</p>
+        <div class="svc-tags"><span>под ключ</span><span>5–7 дней</span></div>
       </article>
-      <article class="svc-card">
+      <article class="svc-card" data-groups="home business production">
         <div class="svc-top">
           <span class="svc-icon" aria-hidden="true"><img src="assets/images/icon-energy.svg" width="22" height="22" alt=""></span>
           <span class="svc-num">07</span>
         </div>
         <h3>Энергоучёт и ресурсы</h3>
         <p>Учёт электроэнергии, воды и тепла: импульсные счётчики, архивы показаний и отчёты.</p>
+        <div class="svc-tags"><span>под ключ</span></div>
       </article>
-      <article class="svc-card">
+      <article class="svc-card is-key" data-groups="home business production">
         <div class="svc-top">
           <span class="svc-icon" aria-hidden="true"><img src="assets/images/icon-water.svg" width="22" height="22" alt=""></span>
+          <span class="svc-key">Популярно</span>
           <span class="svc-num">08</span>
         </div>
         <h3>Водоснабжение и насосы</h3>
         <p>Управление насосами и уровнем воды, контроль давления, защита от сухого хода и протечек.</p>
+        <div class="svc-tags"><span>под ключ</span><span>по ТЗ</span></div>
       </article>
       <!-- ↓ Новая сфера применения: скопируйте шаблон ниже, раскомментируйте и вставьте
            в конец списка .services-grid — карточка появится внизу, в следующем ряду.
            Иконку положите в assets/images/ (например, icon-security.svg) или возьмите готовую.
+           В data-groups укажите группы через пробел: home business production.
 
-      <article class="svc-card">
+      <article class="svc-card" data-groups="business">
         <div class="svc-top">
           <span class="svc-icon" aria-hidden="true"><img src="assets/images/icon-security.svg" width="22" height="22" alt=""></span>
           <span class="svc-num">09</span>
         </div>
         <h3>Название сферы</h3>
         <p>Краткое описание сферы применения.</p>
+        <div class="svc-tags"><span>под ключ</span></div>
       </article>
       -->
     </div>
+    <p class="empty-state" id="servicesEmpty" hidden>В этой группе пока нет сфер. Выберите «Все».</p>
   </div>
 </section>
 
@@ -335,7 +375,7 @@
 
       <article class="project-card" data-platform="esp32">
         <div class="project-visual">
-          <img src="assets/images/project-greenhouse.svg" width="640" height="360" alt="" loading="lazy">
+          <img src="assets/images/project-greenhouse.svg" width="640" height="360" alt="" decoding="async">
         </div>
         <div class="project-meta">
           <span class="platform-badge">ESP32</span>
@@ -348,16 +388,17 @@
           <ul class="project-features">
             <li>Датчики SHT31 + реле</li><li>Wi-Fi + Telegram-бот</li><li>Дашборд на ESP32</li>
           </ul>
+          <p class="project-scope"><b>Состав работ:</b> ТЗ и смета, датчики и модули, прошивка, сборка в корпусе, настройка.</p>
           <div class="project-foot">
-            <span class="price">85 000 ₽ <small>под ключ</small></span>
-            <button class="btn btn-outline" data-request="Система климат-контроля теплицы" type="button">Запросить расчёт</button>
+            <span class="price">85 000 ₽ <small>под ключ · 7–10 дней</small></span>
+            <button class="btn btn-outline" data-request="Система климат-контроля теплицы" type="button">Получить смету</button>
           </div>
         </div>
       </article>
 
       <article class="project-card" data-platform="esp32">
         <div class="project-visual">
-          <img src="assets/images/project-water-intake.svg?v=2" width="640" height="360" alt="" loading="lazy">
+          <img src="assets/images/project-water-intake.svg?v=2" width="640" height="360" alt="" decoding="async">
         </div>
         <div class="project-meta">
           <span class="platform-badge">ESP32</span>
@@ -369,16 +410,17 @@
           <ul class="project-features">
             <li>ESP32-контроллеры скважин</li><li>Уровень и давление</li><li>Дашборд машиниста</li>
           </ul>
+          <p class="project-scope"><b>Состав работ:</b> обследование объекта, подбор модулей, прошивка контроллеров, дашборд машиниста, настройка.</p>
           <div class="project-foot">
-            <span class="price">240 000 ₽ <small>под ключ</small></span>
-            <button class="btn btn-outline" data-request="Система мониторинга и управления скважинами" type="button">Запросить расчёт</button>
+            <span class="price">240 000 ₽ <small>под ключ · 14–21 день</small></span>
+            <button class="btn btn-outline" data-request="Система мониторинга и управления скважинами" type="button">Получить смету</button>
           </div>
         </div>
       </article>
 
       <article class="project-card" data-platform="raspberry">
         <div class="project-visual">
-          <img src="assets/images/project-monitoring.svg" width="640" height="360" alt="" loading="lazy">
+          <img src="assets/images/project-monitoring.svg" width="640" height="360" alt="" decoding="async">
         </div>
         <div class="project-meta">
           <span class="platform-badge">Raspberry Pi</span>
@@ -390,16 +432,17 @@
           <ul class="project-features">
             <li>Исторические графики</li><li>Telegram/VK-оповещения</li><li>Автозагрузка</li>
           </ul>
+          <p class="project-scope"><b>Состав работ:</b> ТЗ и смета, датчики и модули, прошивка, сборка в корпусе, настройка.</p>
           <div class="project-foot">
-            <span class="price">120 000 ₽ <small>под ключ</small></span>
-            <button class="btn btn-outline" data-request="Система мониторинга и дашборда" type="button">Запросить расчёт</button>
+            <span class="price">120 000 ₽ <small>под ключ · 10–14 дней</small></span>
+            <button class="btn btn-outline" data-request="Система мониторинга и дашборда" type="button">Получить смету</button>
           </div>
         </div>
       </article>
 
       <article class="project-card" data-platform="arduino">
         <div class="project-visual">
-          <img src="assets/images/project-irrigation.svg" width="640" height="360" alt="" loading="lazy">
+          <img src="assets/images/project-irrigation.svg" width="640" height="360" alt="" decoding="async">
         </div>
         <div class="project-meta">
           <span class="platform-badge">Arduino</span>
@@ -411,16 +454,17 @@
           <ul class="project-features">
             <li>Датчик влажности почвы</li><li>Управление насосом</li><li>Влагомер + реле</li>
           </ul>
+          <p class="project-scope"><b>Состав работ:</b> ТЗ и смета, датчики и модули, прошивка, сборка в корпусе, настройка.</p>
           <div class="project-foot">
-            <span class="price">32 000 ₽ <small>под ключ</small></span>
-            <button class="btn btn-outline" data-request="Автополив огорода и сада" type="button">Запросить расчёт</button>
+            <span class="price">32 000 ₽ <small>под ключ · 5–7 дней</small></span>
+            <button class="btn btn-outline" data-request="Автополив огорода и сада" type="button">Получить смету</button>
           </div>
         </div>
       </article>
 
       <article class="project-card" data-platform="raspberry">
         <div class="project-visual">
-          <img src="assets/images/project-security.svg" width="640" height="360" alt="" loading="lazy">
+          <img src="assets/images/project-security.svg" width="640" height="360" alt="" decoding="async">
         </div>
         <div class="project-meta">
           <span class="platform-badge">Raspberry Pi</span>
@@ -432,16 +476,17 @@
           <ul class="project-features">
             <li>Датчик движения PIR</li><li>GSM-модуль</li><li>Запись на SD/NVR</li>
           </ul>
+          <p class="project-scope"><b>Состав работ:</b> ТЗ и смета, датчики и модули, прошивка, сборка в корпусе, настройка.</p>
           <div class="project-foot">
-            <span class="price">130 000 ₽ <small>под ключ</small></span>
-            <button class="btn btn-outline" data-request="Система контроля и охраны" type="button">Запросить расчёт</button>
+            <span class="price">130 000 ₽ <small>под ключ · 10–14 дней</small></span>
+            <button class="btn btn-outline" data-request="Система контроля и охраны" type="button">Получить смету</button>
           </div>
         </div>
       </article>
 
       <article class="project-card" data-platform="esp32">
         <div class="project-visual">
-          <img src="assets/images/project-thermostat.svg?v=3" width="640" height="360" alt="" loading="lazy">
+          <img src="assets/images/project-thermostat.svg?v=3" width="640" height="360" alt="" decoding="async">
         </div>
         <div class="project-meta">
           <span class="platform-badge">ESP32</span>
@@ -453,9 +498,10 @@
           <ul class="project-features">
             <li>Датчик DS18B20</li><li>Wi-Fi + приложение</li><li>Эконом-режим</li>
           </ul>
+          <p class="project-scope"><b>Состав работ:</b> ТЗ и смета, датчики и модули, прошивка, сборка в корпусе, настройка.</p>
           <div class="project-foot">
-            <span class="price">55 000 ₽ <small>под ключ</small></span>
-            <button class="btn btn-outline" data-request="Интеллектуальный термостат" type="button">Запросить расчёт</button>
+            <span class="price">55 000 ₽ <small>под ключ · 5–7 дней</small></span>
+            <button class="btn btn-outline" data-request="Интеллектуальный термостат" type="button">Получить смету</button>
           </div>
         </div>
       </article>
@@ -553,8 +599,61 @@
   </div>
 </section>
 
+<!-- ===== CASES ===== -->
+<section class="section section-alt" id="cases">
+  <div class="container">
+    <div class="section-head">
+      <p class="section-kicker">Кейсы</p>
+      <h2 class="section-title">Задача → решение → результат</h2>
+      <p class="section-lead">Три типовых проекта: что требовалось, что сделали, сколько заняло и сколько стоило.</p>
+    </div>
+    <div class="cases-grid">
+      <!-- Замените иллюстрацию на реальное фото собранного шкафа/устройства -->
+      <article class="case-card">
+        <div class="case-photo">
+          <img src="assets/images/project-greenhouse.svg" width="640" height="360" alt="Система климат-контроля теплицы" decoding="async">
+        </div>
+        <h3>Климат-контроль теплицы</h3>
+        <dl class="case-steps">
+          <div><dt>Задача</dt><dd>Поддерживать климат в теплице 200 м² без ручного проветривания и полива.</dd></div>
+          <div><dt>Решение</dt><dd>ESP32 с датчиками SHT31, реле проветривания и насоса, полив по графику, Telegram-уведомления и веб-дашборд.</dd></div>
+          <div><dt>Сроки</dt><dd>7–10 дней</dd></div>
+          <div><dt>Стоимость</dt><dd>85 000 ₽ под ключ</dd></div>
+          <div><dt>Результат</dt><dd>Теплица работает автономно, владелец получает оповещения и видит показатели в браузере.</dd></div>
+        </dl>
+      </article>
+      <article class="case-card">
+        <div class="case-photo">
+          <img src="assets/images/project-water-intake.svg?v=2" width="640" height="360" alt="Мониторинг водозаборных сооружений" decoding="async">
+        </div>
+        <h3>Мониторинг водозабора</h3>
+        <dl class="case-steps">
+          <div><dt>Задача</dt><dd>Свести уровень воды, давление, расход и состояние насосов в один дашборд для машиниста.</dd></div>
+          <div><dt>Решение</dt><dd>ESP32-контроллеры на скважинах, единый дашборд с тревогами по сухому ходу и давлению.</dd></div>
+          <div><dt>Сроки</dt><dd>14–21 день</dd></div>
+          <div><dt>Стоимость</dt><dd>240 000 ₽ под ключ</dd></div>
+          <div><dt>Результат</dt><dd>Машинист видит состояние скважин и резервуаров на одном экране, аварийные ситуации — сразу в оповещениях.</dd></div>
+        </dl>
+      </article>
+      <article class="case-card">
+        <div class="case-photo">
+          <img src="assets/images/project-thermostat.svg?v=3" width="640" height="360" alt="Интеллектуальный термостат" decoding="async">
+        </div>
+        <h3>Термостат для частного дома</h3>
+        <dl class="case-steps">
+          <div><dt>Задача</dt><dd>Управлять отоплением из приложения и снижать расход ночью.</dd></div>
+          <div><dt>Решение</dt><dd>ESP32, датчик DS18B20, Wi-Fi, приложение и ночной эконом-режим.</dd></div>
+          <div><dt>Сроки</dt><dd>5–7 дней</dd></div>
+          <div><dt>Стоимость</dt><dd>55 000 ₽ под ключ</dd></div>
+          <div><dt>Результат</dt><dd>Готовое устройство в корпусе: подключил питание и датчик — управление со смартфона.</dd></div>
+        </dl>
+      </article>
+    </div>
+  </div>
+</section>
+
 <!-- ===== REVIEWS ===== -->
-<section class="section section-alt" id="reviews">
+<section class="section" id="reviews">
   <div class="container">
     <div class="reviews-head">
       <div class="section-head">
@@ -578,7 +677,7 @@
         <blockquote>«Заказывал контроллер для теплицы: подобрали датчики и модули, написали прошивку, собрали в пластиковом шкафу. Полив и проветривание работают автоматически, уведомления приходят в Telegram.»</blockquote>
         <figcaption class="review-author">
           <span class="review-avatar" aria-hidden="true">АТ</span>
-          <span><b>Андрей Т.</b><small>теплица, Московская область · климат-контроль</small></span>
+          <span><b>Андрей Тимофеев</b><small>теплица, Московская область · климат-контроль · март 2026</small></span>
         </figcaption>
       </figure>
       <figure class="review-card">
@@ -586,7 +685,7 @@
         <blockquote>«Нужен был термостат для отопления с управлением из приложения. Получил готовое устройство в корпусе — подключил и пользуюсь. Отдельное спасибо за понятную инструкцию.»</blockquote>
         <figcaption class="review-author">
           <span class="review-avatar" aria-hidden="true">СВ</span>
-          <span><b>Сергей В.</b><small>частный дом · интеллектуальный термостат</small></span>
+          <span><b>Сергей Волков</b><small>частный дом · интеллектуальный термостат · февраль 2026</small></span>
         </figcaption>
       </figure>
       <figure class="review-card">
@@ -594,7 +693,7 @@
         <blockquote>«Помогли с мониторингом параметров на участке: подобрали датчики и плату, написали прошивку и веб-дашборд с графиками. Всё аккуратно собрали в корпус и настроили.»</blockquote>
         <figcaption class="review-author">
           <span class="review-avatar" aria-hidden="true">МК</span>
-          <span><b>Марина К.</b><small>производство · мониторинг и дашборд</small></span>
+          <span><b>Марина Ковалёва</b><small>производство · мониторинг и дашборд · январь 2026</small></span>
         </figcaption>
       </figure>
       </div>
@@ -666,9 +765,26 @@
           <a class="contact-value" href="tel:" data-config-href="phone" data-config="phone"></a>
         </li>
       </ul>
-      <p class="form-demo-note">Отвечаем в течение рабочего дня. Если удобнее — напишите на почту или позвоните.</p>
+      <div class="hero-quick contact-quick" aria-label="Быстрая связь">
+        <a class="quick-link" href="https://t.me/" data-config-href="telegram" data-goal="telegram" target="_blank" rel="noopener" aria-label="Написать в Telegram" title="Telegram">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M21.6 3.4c-.3-.2-.7-.3-1.1-.1L2.9 10.4c-.5.2-.8.7-.8 1.2 0 .5.3.9.8 1.1l4.6 1.6 1.6 5.1c.1.4.4.7.8.8.4.1.8 0 1-.3l2.4-2.4 4.4 3.2c.2.2.5.3.8.3.1 0 .2 0 .3-.1.4-.1.7-.5.8-.9l3.2-15.1c.1-.5-.1-.9-.4-1.2zM9.7 13.4l8.5-6.2-6.7 7.5-.3 2.6-1.5-3.9z"/></svg>
+        </a>
+        <a class="quick-link" href="https://wa.me/" data-config-href="whatsapp" data-goal="whatsapp" target="_blank" rel="noopener" aria-label="Написать в WhatsApp" title="WhatsApp">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.4-1.48-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.44-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51-.17-.01-.37-.01-.57-.01-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.87 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.69.25-1.28.17-1.41-.07-.12-.27-.2-.57-.35M12.05 21.8h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 01-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 012.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0012.05 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.94L.06 24l6.3-1.65a11.88 11.88 0 005.69 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.23-6.17-3.48-8.42z"/></svg>
+        </a>
+        <a class="quick-link" href="https://max.ru/" data-config-href="max" data-goal="max" target="_blank" rel="noopener" aria-label="Написать в MAX" title="MAX">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" aria-hidden="true"><path d="M11.40 2.05 L12.87 2.05 L14.13 2.22 L16.32 2.93 L17.25 3.42 L18.34 4.19 L19.54 5.33 L19.54 5.44 L20.14 6.10 L20.74 7.03 L21.40 8.45 L21.73 9.49 L21.95 10.63 L22.00 12.93 L21.84 14.08 L21.40 15.55 L20.36 17.57 L19.65 18.39 L19.65 18.50 L18.61 19.54 L16.97 20.69 L15.39 21.40 L14.19 21.73 L12.98 21.89 L10.69 21.84 L9.32 21.45 L7.74 20.47 L7.14 21.07 L6.04 21.67 L5.01 21.95 L4.02 21.89 L3.53 21.51 L3.42 21.23 L3.42 20.42 L3.26 19.21 L2.49 16.37 L2.05 13.91 L2.00 10.96 L2.22 9.65 L2.55 8.56 L3.20 7.14 L3.97 5.99 L5.11 4.73 L5.22 4.73 L6.21 3.86 L7.25 3.31 L7.30 3.20 L8.39 2.71 L9.87 2.27Z M11.84 6.92 L10.52 7.14 L9.27 7.74 L8.17 8.78 L7.36 10.25 L6.97 11.89 L6.97 14.35 L7.25 15.88 L7.46 16.54 L7.85 17.08 L8.12 17.08 L8.45 16.92 L9.27 16.15 L10.31 16.70 L11.67 17.03 L12.87 16.97 L13.86 16.70 L15.06 16.04 L15.99 15.17 L16.43 14.57 L16.86 13.64 L17.14 12.27 L17.08 11.18 L16.81 10.20 L16.26 9.16 L15.39 8.17 L14.62 7.63 L13.31 7.08Z"/></svg>
+        </a>
+      </div>
+      <p class="form-demo-note">Отвечаем в течение рабочего дня. Если удобнее — напишите в мессенджеры, на почту или позвоните.</p>
     </div>
 
+    <div class="contact-panel">
+      <div class="form-tabs" role="tablist" aria-label="Тип обращения">
+        <button class="form-tab is-active" id="tabContact" type="button" role="tab" aria-selected="true" aria-controls="contactPanel">Заявка на расчёт</button>
+        <button class="form-tab" id="tabCallback" type="button" role="tab" aria-selected="false" aria-controls="callbackPanel" tabindex="-1">Обратный звонок</button>
+      </div>
+      <div class="form-panel" id="contactPanel" role="tabpanel" aria-labelledby="tabContact">
     <form class="contact-form" id="contactForm" action="/api/contact" method="post" data-endpoint="/api/contact" novalidate>
       <!-- Данные отправляются POST-запросом (JSON) на сервер по адресу из data-endpoint.
            После успешной или неуспешной отправки открывается status.html?status=success|error. -->
@@ -711,6 +827,33 @@
       <button class="btn btn-primary btn-lg form-submit" type="submit">Отправить заявку</button>
       <p class="form-note">Форма работает в демо-режиме.</p>
     </form>
+      </div>
+
+      <div class="form-panel" id="callbackPanel" role="tabpanel" aria-labelledby="tabCallback" hidden>
+        <p class="callback-lead">Оставьте имя и телефон — перезвоним в течение рабочего дня и ответим на вопросы.</p>
+      <form class="callback-form" id="callbackForm" action="/api/callback" method="post" data-endpoint="/api/callback" novalidate>
+        <div class="field">
+          <label for="cbName">Имя *</label>
+          <input type="text" id="cbName" name="name" autocomplete="name" placeholder="Иван Петров" required aria-describedby="errCbName">
+          <span class="field-error" id="errCbName" role="alert" aria-live="polite"></span>
+        </div>
+        <div class="field">
+          <label for="cbPhone">Телефон *</label>
+          <input type="tel" id="cbPhone" name="phone" autocomplete="tel" placeholder="+7 (999) 000-00-00" required aria-describedby="errCbPhone">
+          <span class="field-error" id="errCbPhone" role="alert" aria-live="polite"></span>
+        </div>
+        <div class="field field-consent">
+          <label class="consent-label" for="cbConsent">
+            <input type="checkbox" id="cbConsent" name="consent" required aria-describedby="errCbConsent">
+            <span>Согласен на обработку персональных данных</span>
+          </label>
+          <span class="field-error" id="errCbConsent" role="alert" aria-live="polite"></span>
+        </div>
+        <button class="btn btn-outline form-submit" type="submit">Жду звонка</button>
+        <p class="form-status" id="callbackStatus" role="status" aria-live="polite"></p>
+      </form>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -734,14 +877,17 @@
         <a href="#projects">Платформы</a>
         <a href="#process">Процесс</a>
         <a href="#team">Команда</a>
+        <a href="#cases">Кейсы</a>
         <a href="#reviews">Отзывы</a>
         <a href="#faq">Вопросы</a>
         <a href="#contacts">Контакты</a>
       </nav>
       <div class="footer-col footer-contacts">
         <span class="footer-title">Контакты</span>
-      <a href="mailto:" data-config-href="email" data-config="email"></a>
-      <a href="tel:" data-config-href="phone" data-config="phone"></a>
+      <a href="mailto:" data-config-href="email" data-config="email" data-goal="email"></a>
+      <a href="tel:" data-config-href="phone" data-config="phone" data-goal="phone"></a>
+      <a href="https://t.me/" data-config-href="telegram" data-goal="telegram" target="_blank" rel="noopener">Telegram</a>
+      <a href="https://wa.me/" data-config-href="whatsapp" data-goal="whatsapp" target="_blank" rel="noopener">WhatsApp</a>
       </div>
     </div>
   </div>
@@ -752,15 +898,18 @@
 </footer>
 
 <div class="mobile-cta" id="mobileCta">
-  <a class="btn btn-primary" href="#contacts">Запросить расчёт</a>
-  <a class="btn btn-ghost" href="tel:" data-config-href="phone" aria-label="Позвонить нам">Позвонить</a>
+  <a class="btn btn-primary" href="#contacts" data-goal="cta">Получить смету за 2 дня</a>
+  <a class="btn btn-ghost" href="tel:" data-config-href="phone" data-goal="phone" aria-label="Позвонить нам">Позвонить</a>
 </div>
 
 <button class="to-top" id="toTop" type="button" aria-label="Наверх" hidden>
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
 </button>
 
-<script src="js/config.js?v=3"></script>
-<script src="js/main.js?v=15"></script>
+<script src="js/config.js?v=5"></script>
+<script src="js/main.js?v=18"></script>
 </body>
 </html>
+
+
+
