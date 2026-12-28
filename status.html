@@ -8,7 +8,9 @@
 <meta name="theme-color" content="#07090c">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
-<link rel="stylesheet" href="css/styles.css?v=27">
+<link rel="preload" href="assets/fonts/inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/styles.css?v=40">
 </head>
 <body class="page-stretch status-success">
 
@@ -18,7 +20,7 @@
       <img class="logo-mark" src="assets/images/logo.svg" width="32" height="32" alt="">
       <span class="logo-text"><span class="brand-a">EDEN</span><span class="brand-b">TEK</span></span>
     </a>
-    <a class="btn btn-ghost" href="index.html" style="margin-left: auto;">На главную</a>
+    <a class="btn btn-ghost page-back" href="index.html">На главную</a>
   </div>
 </header>
 
@@ -27,7 +29,7 @@
     <div class="container">
       <div class="status-box" id="statusBox">
         <div class="status-icon" id="statusIcon" aria-hidden="true">✓</div>
-        <p class="section-kicker" id="statusKicker">Статус заявки</p>
+        <p class="section-kicker">Статус заявки</p>
         <h1 class="section-title" id="statusTitle">Заявка успешно отправлена</h1>
         <p class="section-lead" id="statusText">Спасибо! Мы получили вашу заявку и свяжемся с вами в течение рабочего дня.</p>
         <div class="status-actions">
@@ -45,6 +47,7 @@
   </div>
 </footer>
 
+<script src="js/config.js?v=3"></script>
 <script>
 (function () {
   var status = "error";
@@ -63,7 +66,8 @@
   } else {
     if (icon) icon.textContent = "!";
     if (title) title.textContent = "Не удалось отправить заявку";
-    if (text) text.textContent = "Проверьте соединение и попробуйте отправить форму ещё раз. Если ошибка повторяется — напишите нам на afn4v@mail.ru или позвоните по телефону +7 (991) 110-92-75.";
+    var cfg = window.EDENTEK_CONFIG || {};
+    if (text) text.textContent = "Проверьте соединение и попробуйте отправить форму ещё раз. Если ошибка повторяется — напишите нам на " + (cfg.email || "") + " или позвоните по телефону " + (cfg.phone || "") + ".";
   }
 })();
 </script>

@@ -96,22 +96,43 @@
   /* --- counters --- */
   var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var counters = document.querySelectorAll(".stat-num");
+  var parseCounterValue = function (value) {
+    if (value === null || value === undefined) return null;
+    var match = String(value).trim().match(/^(-?\d+)(\D*)$/);
+    if (!match) return null;
+    return { target: parseInt(match[1], 10), suffix: match[2] || "" };
+  };
+  var getCounterData = function (el) {
+    var raw = el.getAttribute("data-target");
+    if (raw !== null && raw !== "") {
+      var direct = parseCounterValue(raw);
+      if (direct) return direct;
+    }
+    var path = (el.getAttribute("data-config") || "").split(".");
+    var value = window.EDENTEK_CONFIG;
+    for (var i = 0; i < path.length && value !== undefined; i++) {
+      value = value ? value[path[i]] : undefined;
+    }
+    return parseCounterValue(value);
+  };
   var runCounter = function (el) {
-    var target = parseInt(el.getAttribute("data-target"), 10);
-    if (isNaN(target)) return;
-    if (reduceMotion) { el.textContent = String(target); return; }
+    var counter = getCounterData(el);
+    if (!counter) return;
+    var target = counter.target;
+    var suffix = counter.suffix;
+    if (reduceMotion) { el.textContent = String(target) + suffix; return; }
     var dur = 1400, t0 = null, settled = false;
     var finish = function () {
       if (settled) return;
       settled = true;
-      el.textContent = String(target);
+      el.textContent = String(target) + suffix;
     };
-    el.textContent = "0";
+    el.textContent = "0" + suffix;
     function step(ts) {
       if (settled) return;
       if (!t0) t0 = ts;
       var p = Math.min((ts - t0) / dur, 1);
-      el.textContent = String(Math.round(target * p));
+      el.textContent = String(Math.round(target * p)) + suffix;
       if (p < 1) requestAnimationFrame(step);
       else finish();
     }
@@ -139,7 +160,10 @@
             observer.disconnect();
           } else {
             /* блок ещё вне экрана — держим стартовый ноль, чтобы не мигнуло итоговое число */
-            counters.forEach(function (el) { el.textContent = "0"; });
+            counters.forEach(function (el) {
+              var counter = getCounterData(el);
+              el.textContent = counter ? "0" + counter.suffix : "";
+            });
           }
         });
       }, { threshold: 0.4 });
@@ -150,7 +174,8 @@
           countersStarted = true;
           statsObserver.disconnect();
           counters.forEach(function (el) {
-            el.textContent = el.getAttribute("data-target") || el.textContent;
+            var counter = getCounterData(el);
+            el.textContent = counter ? String(counter.target) + counter.suffix : "";
           });
         }
       }, 2000);

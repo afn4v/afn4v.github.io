@@ -17,19 +17,19 @@
 <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
 <link rel="preload" href="assets/fonts/inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/styles.css?v=27">
+<link rel="stylesheet" href="css/styles.css?v=40">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Organization",
   "name": "EDENTEK",
   "description": "Разработка автоматики под ключ на Arduino, ESP32 и Raspberry Pi: прошивка, сборка в корпусах, настройка.",
-  "email": "afn4v@mail.ru",
-  "telephone": "+7-991-110-92-75",
+  "email": "__EMAIL__",
+  "telephone": "__PHONE_SCHEMA__",
   "contactPoint": {
     "@type": "ContactPoint",
-    "telephone": "+7-991-110-92-75",
-    "email": "afn4v@mail.ru",
+    "telephone": "__PHONE_SCHEMA__",
+    "email": "__EMAIL__",
     "contactType": "customer service",
     "availableLanguage": "Russian"
   }
@@ -46,7 +46,7 @@
     {"@type":"Question","name":"Вы разрабатываете собственные платы и схемы?","acceptedAnswer":{"@type":"Answer","text":"Нет. Мы работаем с готовыми платами контроллеров Arduino, ESP32 и Raspberry Pi, серийными датчиками и модулями. Наша задача — прошивка, сборка в корпусе и настройка."}},
     {"@type":"Question","name":"На каких платформах вы работаете?","acceptedAnswer":{"@type":"Answer","text":"Arduino, ESP32/ESP8266 и Raspberry Pi. Подбираем платформу под задачу, подключаем датчики, реле, HMI и интерфейсы связи."}},
     {"@type":"Question","name":"Сколько занимает реализация проекта?","acceptedAnswer":{"@type":"Answer","text":"Сроки зависят от объёма работ. После согласования техзадания и сметы фиксируем график и сообщаем точные даты этапов."}},
-    {"@type":"Question","name":"Что с гарантией и поддержкой?","acceptedAnswer":{"@type":"Answer","text":"12 месяцев гарантии на оборудование и работы, круглосуточная поддержка и обновления прошивки после запуска."}},
+    {"@type":"Question","name":"Что с гарантией и поддержкой?","acceptedAnswer":{"@type":"Answer","text":"__WARRANTY_PERIOD__ гарантии на оборудование и работы, круглосуточная поддержка и обновления прошивки после запуска."}},
     {"@type":"Question","name":"Как начать работу?","acceptedAnswer":{"@type":"Answer","text":"Оставьте заявку в форме ниже или позвоните нам: обсудим задачу, уточним требования и подготовим смету."}}
   ]
 }
@@ -72,7 +72,7 @@
       <a href="#faq">Вопросы</a>
       <a href="#contacts">Контакты</a>
     </nav>
-    <a class="header-phone" href="tel:+79911109275">+7 (991) 110-92-75</a>
+    <a class="header-phone" href="tel:" data-config-href="phone" data-config="phone"></a>
     <a class="btn btn-primary header-cta" href="#contacts">Запросить расчёт</a>
     <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mobileMenu" aria-label="Открыть меню">
       <span></span><span></span><span></span>
@@ -93,6 +93,8 @@
 
 <main id="main">
 
+<div class="hero-fold">
+
 <!-- ===== HERO ===== -->
 <section class="hero" id="top">
   <div class="container hero-inner">
@@ -105,7 +107,7 @@
         <a class="btn btn-ghost btn-lg" href="#projects">Смотреть решения</a>
       </div>
       <ul class="hero-checks">
-        <li>Гарантия 12 месяцев</li>
+        <li>Гарантия <span data-config="stats.warrantyYears"></span> год</li>
         <li>Готовые платы и модули</li>
         <li>Прошивка и сборка в корпусе</li>
       </ul>
@@ -158,13 +160,14 @@
   </div>
 </section>
 
+<div class="metrics-stack">
 <!-- ===== STATS ===== -->
 <section class="stats-band" aria-label="Показатели в цифрах">
   <div class="container">
     <div class="hero-stats">
-      <div class="stat"><span class="stat-num" data-target="5">5</span><span class="stat-label">реализованных проектов</span></div>
-      <div class="stat"><span class="stat-num" data-target="8">8</span><span class="stat-label">сфер применения</span></div>
-      <div class="stat"><span class="stat-num" data-target="12">12</span><span class="stat-label">месяцев гарантии</span></div>
+      <div class="stat"><span class="stat-value"><span class="stat-num" data-config="stats.projects"></span></span><span class="stat-label">ПРОЕКТОВ</span></div>
+      <div class="stat"><span class="stat-value"><span class="stat-num" data-config="stats.spheres"></span></span><span class="stat-label">СФЕР</span></div>
+      <div class="stat"><span class="stat-value"><span class="stat-num" data-config="stats.warrantyYears"></span><span class="stat-unit">год</span></span><span class="stat-label">ГАРАНТИЯ</span></div>
     </div>
   </div>
 </section>
@@ -172,13 +175,14 @@
 <!-- ===== PLATFORM STRIP ===== -->
 <section class="strip" aria-label="Используемый стек">
   <div class="container strip-inner">
-    <span class="strip-label">Проверенные платформы</span>
     <span class="strip-item">Arduino</span>
     <span class="strip-item"><span class="strip-sep" aria-hidden="true">·</span>ESP32 / ESP8266</span>
     <span class="strip-item"><span class="strip-sep" aria-hidden="true">·</span>Raspberry Pi</span>
     <span class="strip-item strip-item--features"><span class="strip-sep strip-sep--between" aria-hidden="true">·</span><span>Датчики</span><span class="strip-sep" aria-hidden="true">·</span><span>реле</span><span class="strip-sep" aria-hidden="true">·</span><span>HMI</span></span>
   </div>
 </section>
+</div>
+</div>
 
 <!-- ===== SERVICES ===== -->
 <section class="section" id="services">
@@ -291,7 +295,7 @@
       </article>
       <article class="trust-card">
         <span class="trust-icon" aria-hidden="true"><img src="assets/images/icon-warranty.svg" width="20" height="20" alt=""></span>
-        <h3>Гарантия 12 месяцев</h3>
+        <h3>Гарантия <span data-config="stats.warrantyYears"></span> год</h3>
         <p>Бесплатно устраняем неисправности и выпускаем обновления прошивки.</p>
       </article>
       <article class="trust-card">
@@ -332,10 +336,10 @@
       <article class="project-card" data-platform="esp32">
         <div class="project-visual">
           <img src="assets/images/project-greenhouse.svg" width="640" height="360" alt="" loading="lazy">
-          <span class="popular-badge" title="Чаще всего заказывают">Хит</span>
         </div>
         <div class="project-meta">
           <span class="platform-badge">ESP32</span>
+          <span class="popular-badge" title="Чаще всего заказывают">Хит</span>
           <span class="visual-label">Теплица · полив</span>
         </div>
         <div class="project-body">
@@ -437,7 +441,7 @@
 
       <article class="project-card" data-platform="esp32">
         <div class="project-visual">
-          <img src="assets/images/project-thermostat.svg" width="640" height="360" alt="" loading="lazy">
+          <img src="assets/images/project-thermostat.svg?v=3" width="640" height="360" alt="" loading="lazy">
         </div>
         <div class="project-meta">
           <span class="platform-badge">ESP32</span>
@@ -494,7 +498,7 @@
         <div class="process-step-inner">
           <span class="step-num">04</span>
           <h3>Гарантия и поддержка</h3>
-          <p>12 месяцев гарантии, круглосуточная поддержка, обновления прошивки и данных.</p>
+          <p><span data-config="stats.warrantyYears"></span> год гарантии, круглосуточная поддержка, обновления прошивки и данных.</p>
         </div>
       </li>
     </ol>
@@ -507,7 +511,7 @@
     <div class="section-head">
       <p class="section-kicker">Команда</p>
       <h2 class="section-title">Инженеры, которые ведут ваш проект</h2>
-      <p class="section-lead">Небольшая инженерная команда, которая недавно вышла на рынок. В портфолио — 5 реализованных проектов, и каждый мы ведём лично: от техзадания до готового устройства в корпусе.</p>
+      <p class="section-lead">Небольшая инженерная команда, которая недавно вышла на рынок. В портфолио — <span data-config="stats.projects"></span> реализованных проектов, и каждый мы ведём лично: от техзадания до готового устройства в корпусе.</p>
     </div>
     <div class="team-grid">
       <article class="team-card">
@@ -635,7 +639,7 @@
       </details>
       <details class="faq-item">
         <summary>Что с гарантией и поддержкой?</summary>
-        <div class="faq-body"><p>12 месяцев гарантии на оборудование и работы, круглосуточная поддержка и обновления прошивки после запуска.</p></div>
+        <div class="faq-body"><p><span data-config="stats.warrantyYears"></span> год гарантии на оборудование и работы, круглосуточная поддержка и обновления прошивки после запуска.</p></div>
       </details>
       <details class="faq-item">
         <summary>Как начать работу?</summary>
@@ -655,11 +659,11 @@
       <ul class="contact-list">
         <li>
           <span class="contact-label">Email</span>
-          <a class="contact-value" href="mailto:afn4v@mail.ru">afn4v@mail.ru</a>
+          <a class="contact-value" href="mailto:" data-config-href="email" data-config="email"></a>
         </li>
         <li>
           <span class="contact-label">Телефон</span>
-          <a class="contact-value" href="tel:+79911109275">+7 (991) 110-92-75</a>
+          <a class="contact-value" href="tel:" data-config-href="phone" data-config="phone"></a>
         </li>
       </ul>
       <p class="form-demo-note">Отвечаем в течение рабочего дня. Если удобнее — напишите на почту или позвоните.</p>
@@ -723,20 +727,22 @@
       <p>Инженерная автоматика на готовых платах Arduino, ESP32 и Raspberry Pi.</p>
       <p class="footer-privacy"><a href="privacy.html">Политика конфиденциальности</a></p>
     </div>
-    <nav class="footer-col footer-nav" aria-label="Разделы сайта">
-      <span class="footer-title">Разделы</span>
-      <a href="#services">Сферы</a>
-      <a href="#projects">Платформы</a>
-      <a href="#process">Процесс</a>
-      <a href="#team">Команда</a>
-      <a href="#reviews">Отзывы</a>
-      <a href="#faq">Вопросы</a>
-      <a href="#contacts">Контакты</a>
-    </nav>
-    <div class="footer-col footer-contacts">
-      <span class="footer-title">Контакты</span>
-      <a href="mailto:afn4v@mail.ru">afn4v@mail.ru</a>
-      <a href="tel:+79911109275">+7 (991) 110-92-75</a>
+    <div class="footer-right">
+      <nav class="footer-col footer-nav" aria-label="Разделы сайта">
+        <span class="footer-title">Разделы</span>
+        <a href="#services">Сферы</a>
+        <a href="#projects">Платформы</a>
+        <a href="#process">Процесс</a>
+        <a href="#team">Команда</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#faq">Вопросы</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <div class="footer-col footer-contacts">
+        <span class="footer-title">Контакты</span>
+      <a href="mailto:" data-config-href="email" data-config="email"></a>
+      <a href="tel:" data-config-href="phone" data-config="phone"></a>
+      </div>
     </div>
   </div>
   <div class="container footer-bottom">
@@ -747,13 +753,14 @@
 
 <div class="mobile-cta" id="mobileCta">
   <a class="btn btn-primary" href="#contacts">Запросить расчёт</a>
-  <a class="btn btn-ghost" href="tel:+79911109275" aria-label="Позвонить нам">Позвонить</a>
+  <a class="btn btn-ghost" href="tel:" data-config-href="phone" aria-label="Позвонить нам">Позвонить</a>
 </div>
 
 <button class="to-top" id="toTop" type="button" aria-label="Наверх" hidden>
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
 </button>
 
-<script src="js/main.js?v=13"></script>
+<script src="js/config.js?v=3"></script>
+<script src="js/main.js?v=15"></script>
 </body>
 </html>
