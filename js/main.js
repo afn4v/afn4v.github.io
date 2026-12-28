@@ -428,7 +428,7 @@
   }
 
   /* --- project filter --- */
-  var chips = document.querySelectorAll(".filter-chip");
+  var chips = document.querySelectorAll(".filter-chip[data-filter]");
   var cards = document.querySelectorAll(".project-card");
   var emptyState = document.getElementById("emptyState");
   chips.forEach(function (chip) {
