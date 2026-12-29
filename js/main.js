@@ -2,8 +2,6 @@
 (function () {
   "use strict";
 
-  var reduceMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-
   /* --- sticky header --- */
   var header = document.getElementById("siteHeader");
   var toTop = document.getElementById("toTop");
@@ -15,7 +13,7 @@
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
   if (toTop) toTop.addEventListener("click", function () {
-    window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+    window.scrollTo({ top: 0, behavior: "smooth" });
   });
 
   /* --- mobile menu --- */
@@ -130,10 +128,6 @@
     if (!counter) return;
     var target = counter.target;
     var suffix = counter.suffix;
-    if (reduceMotion) {
-      el.textContent = String(target) + suffix;
-      return;
-    }
     var dur = 1400, t0 = null, settled = false;
     var finish = function () {
       if (settled) return;
@@ -155,44 +149,36 @@
   };
   if (counters.length) {
     var statsRoot = document.querySelector(".hero-stats") || counters[0];
-    if (!("IntersectionObserver" in window)) {
+    var countersStarted = false;
+    var startCounters = function () {
+      if (countersStarted) return;
+      countersStarted = true;
       counters.forEach(runCounter);
-    } else {
-      var countersStarted = false;
-      var countersResponded = false;
-      var startCounters = function () {
-        if (countersStarted) return;
-        countersStarted = true;
-        counters.forEach(runCounter);
-      };
+    };
+    var checkCounters = function () {
+      if (countersStarted) return;
+      var rect = statsRoot.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.92 && rect.bottom > 0) startCounters();
+    };
+    /* до появления в кадре держим стартовый ноль, чтобы не мигнуло итоговое число */
+    counters.forEach(function (el) {
+      var counter = getCounterData(el);
+      el.textContent = counter ? "0" + counter.suffix : "";
+    });
+    if ("IntersectionObserver" in window) {
       var statsObserver = new IntersectionObserver(function (entries, observer) {
-        countersResponded = true;
         entries.forEach(function (entry) {
           if (entry.isIntersecting) {
             startCounters();
             observer.disconnect();
-          } else {
-            /* блок ещё вне экрана — держим стартовый ноль, чтобы не мигнуло итоговое число */
-            counters.forEach(function (el) {
-              var counter = getCounterData(el);
-              el.textContent = counter ? "0" + counter.suffix : "";
-            });
           }
         });
       }, { threshold: 0.4 });
       statsObserver.observe(statsRoot);
-      /* страховка: если IntersectionObserver вообще не ответил, возвращаем итоговые значения */
-      setTimeout(function () {
-        if (!countersResponded && !countersStarted) {
-          countersStarted = true;
-          statsObserver.disconnect();
-          counters.forEach(function (el) {
-            var counter = getCounterData(el);
-            el.textContent = counter ? String(counter.target) + counter.suffix : "";
-          });
-        }
-      }, 2000);
     }
+    window.addEventListener("scroll", checkCounters, { passive: true });
+    window.addEventListener("resize", checkCounters);
+    checkCounters();
   }
 
   /* --- hero monitoring panel: live data --- */
@@ -208,7 +194,7 @@
   if (hpLine && hpArea) {
     /* линия рисуется по реальной длине пути: pathLength в мобильном Safari не поддерживается */
     var hpIntroReady = false;
-    if (!reduceMotion && typeof hpLine.getTotalLength === "function") {
+    if (typeof hpLine.getTotalLength === "function") {
       var hpLen = 0;
       try { hpLen = hpLine.getTotalLength(); } catch (err) { hpLen = 0; }
       if (hpLen > 0) {
@@ -244,12 +230,15 @@
     };
     var heroPanel = document.querySelector(".hero-panel");
     var hpChart = document.querySelector(".hp-chart") || heroPanel;
+    var checkHpIntro = function () {
+      if (hpIntroStarted || !hpChart) return;
+      var rect = hpChart.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.92 && rect.bottom > 0) startHpIntro();
+    };
     if (!hpIntroReady || !hpChart || !("IntersectionObserver" in window)) {
       startHpIntro();
     } else {
-      var hpIntroObserved = false;
       var hpObserver = new IntersectionObserver(function (entries, observer) {
-        hpIntroObserved = true;
         entries.forEach(function (entry) {
           if (entry.isIntersecting) {
             startHpIntro();
@@ -258,16 +247,10 @@
         });
       }, { threshold: 0.4 });
       hpObserver.observe(hpChart);
-      /* страховка: если IntersectionObserver не ответил, показываем статичный график */
-      setTimeout(function () {
-        if (!hpIntroObserved && !hpIntroStarted) {
-          hpObserver.disconnect();
-          hpIntroStarted = true;
-          hpLine.style.strokeDasharray = "";
-          hpLine.style.strokeDashoffset = "0";
-          hpArea.style.opacity = "1";
-        }
-      }, 2000);
+      /* страховка для мобильных браузеров, где observer может не сработать до скролла */
+      window.addEventListener("scroll", checkHpIntro, { passive: true });
+      window.addEventListener("resize", checkHpIntro);
+      checkHpIntro();
     }
     {
       var hpXs = [0, 30, 62, 94, 128, 160, 196, 232, 268, 320];
@@ -286,11 +269,6 @@
         if (hpPing) hpPing.setAttribute("cy", arr[7].toFixed(1));
       };
       var animateHp = function (target) {
-        if (reduceMotion) {
-          hpCur = target.slice();
-          renderHp(hpCur);
-          return;
-        }
         var from = hpCur.slice();
         var dur = 700, t0 = null, settled = false;
         var finish = function () {
@@ -380,15 +358,13 @@
         dot.setAttribute("aria-label", "Отзыв " + (index + 1));
         dot.addEventListener("click", function () {
           var left = card.getBoundingClientRect().left - rvTrack.getBoundingClientRect().left + rvViewport.scrollLeft;
-          rvViewport.scrollTo({ left: left, behavior: reduceMotion ? "auto" : "smooth" });
-          if (!reduceMotion) {
-            setTimeout(function () {
-              if (Math.abs(rvViewport.scrollLeft - left) > 2) {
-                rvViewport.scrollLeft = left;
-                rvSync();
-              }
-            }, 700);
-          }
+          rvViewport.scrollTo({ left: left, behavior: "smooth" });
+          setTimeout(function () {
+            if (Math.abs(rvViewport.scrollLeft - left) > 2) {
+              rvViewport.scrollLeft = left;
+              rvSync();
+            }
+          }, 700);
         });
         rvDots.appendChild(dot);
       });
@@ -417,11 +393,6 @@
     var rvScroll = function (dir) {
       var start = rvViewport.scrollLeft;
       var delta = dir * rvStep();
-      if (reduceMotion) {
-        rvViewport.scrollLeft = start + delta;
-        rvSync();
-        return;
-      }
       rvViewport.scrollBy({ left: delta, behavior: "smooth" });
       /* fallback: если плавная прокрутка не сработала (фоновая вкладка, старый браузер) */
       setTimeout(function () {
@@ -527,11 +498,11 @@
       if (fieldMessage && !fieldMessage.value.trim()) {
         fieldMessage.value = "Здравствуйте! Интересует «" + name + "». Пожалуйста, рассчитайте стоимость.";
       }
-      document.getElementById("contacts").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+      document.getElementById("contacts").scrollIntoView({ behavior: "smooth" });
       setTimeout(function () {
         var nameInput = document.getElementById("fieldName");
         if (nameInput) nameInput.focus({ preventScroll: true });
-      }, reduceMotion ? 0 : 600);
+      }, 600);
     });
   });
 

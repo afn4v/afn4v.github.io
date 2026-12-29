@@ -911,12 +911,3 @@ a.contact-value:hover { color: var(--accent); }
   .mobile-menu .btn { margin-top: .55rem; }
 }
 
-/* ----- prefers-reduced-motion: отключаем анимации и плавный скролл ----- */
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after {
-    animation: none !important;
-    transition-duration: .01ms !important;
-  }
-  .hp-scan, .hp-ping { display: none; }
-}
