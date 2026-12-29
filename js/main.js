@@ -582,6 +582,11 @@
     if (e.persisted) consumeFormReset();
   });
 
+  function isPhone(value) {
+    var digits = value.replace(/\D/g, "");
+    return /^[+\d\s\-()]+$/.test(value) && digits.length >= 10 && digits.length <= 15;
+  }
+
   function validate() {
     var ok = true;
     var name = nameInput.value.trim();
@@ -592,12 +597,12 @@
       setError(nameInput, document.getElementById("errName"), "");
     }
     var phone = phoneInput.value.trim();
-    var phoneOk = /^\+?[\d\s\-()]{6,}$/.test(phone) || /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(phone);
+    var phoneOk = isPhone(phone);
     if (!phone) {
-      setError(phoneInput, document.getElementById("errPhone"), "Укажите телефон или email.");
+      setError(phoneInput, document.getElementById("errPhone"), "Укажите телефон.");
       ok = false;
     } else if (!phoneOk) {
-      setError(phoneInput, document.getElementById("errPhone"), "Проверьте формат: телефон или email.");
+      setError(phoneInput, document.getElementById("errPhone"), "Проверьте формат телефона, например +7 999 123-45-67.");
       ok = false;
     } else {
       setError(phoneInput, document.getElementById("errPhone"), "");
@@ -688,8 +693,8 @@
         setError(cbName, document.getElementById("errCbName"), "");
       }
       var cbPhoneValue = cbPhone ? cbPhone.value.trim() : "";
-      if (!/^\+?[\d\s\-()]{6,}$/.test(cbPhoneValue)) {
-        setError(cbPhone, document.getElementById("errCbPhone"), "Укажите телефон в формате +7 …");
+      if (!isPhone(cbPhoneValue)) {
+        setError(cbPhone, document.getElementById("errCbPhone"), "Укажите телефон в формате +7 999 123-45-67.");
         ok = false;
       } else {
         setError(cbPhone, document.getElementById("errCbPhone"), "");
