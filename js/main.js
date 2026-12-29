@@ -2,6 +2,8 @@
 (function () {
   "use strict";
 
+  var reduceMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+
   /* --- sticky header --- */
   var header = document.getElementById("siteHeader");
   var toTop = document.getElementById("toTop");
@@ -13,7 +15,7 @@
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
   if (toTop) toTop.addEventListener("click", function () {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
   });
 
   /* --- mobile menu --- */
@@ -116,11 +118,6 @@
     return { target: parseInt(match[1], 10), suffix: match[2] || "" };
   };
   var getCounterData = function (el) {
-    var raw = el.getAttribute("data-target");
-    if (raw !== null && raw !== "") {
-      var direct = parseCounterValue(raw);
-      if (direct) return direct;
-    }
     var path = (el.getAttribute("data-config") || "").split(".");
     var value = window.EDENTEK_CONFIG;
     for (var i = 0; i < path.length && value !== undefined; i++) {
@@ -133,6 +130,10 @@
     if (!counter) return;
     var target = counter.target;
     var suffix = counter.suffix;
+    if (reduceMotion) {
+      el.textContent = String(target) + suffix;
+      return;
+    }
     var dur = 1400, t0 = null, settled = false;
     var finish = function () {
       if (settled) return;
@@ -207,7 +208,7 @@
   if (hpLine && hpArea) {
     /* линия рисуется по реальной длине пути: pathLength в мобильном Safari не поддерживается */
     var hpIntroReady = false;
-    if (typeof hpLine.getTotalLength === "function") {
+    if (!reduceMotion && typeof hpLine.getTotalLength === "function") {
       var hpLen = 0;
       try { hpLen = hpLine.getTotalLength(); } catch (err) { hpLen = 0; }
       if (hpLen > 0) {
@@ -285,6 +286,11 @@
         if (hpPing) hpPing.setAttribute("cy", arr[7].toFixed(1));
       };
       var animateHp = function (target) {
+        if (reduceMotion) {
+          hpCur = target.slice();
+          renderHp(hpCur);
+          return;
+        }
         var from = hpCur.slice();
         var dur = 700, t0 = null, settled = false;
         var finish = function () {
@@ -374,13 +380,15 @@
         dot.setAttribute("aria-label", "Отзыв " + (index + 1));
         dot.addEventListener("click", function () {
           var left = card.getBoundingClientRect().left - rvTrack.getBoundingClientRect().left + rvViewport.scrollLeft;
-          rvViewport.scrollTo({ left: left, behavior: "smooth" });
-          setTimeout(function () {
-            if (Math.abs(rvViewport.scrollLeft - left) > 2) {
-              rvViewport.scrollLeft = left;
-              rvSync();
-            }
-          }, 700);
+          rvViewport.scrollTo({ left: left, behavior: reduceMotion ? "auto" : "smooth" });
+          if (!reduceMotion) {
+            setTimeout(function () {
+              if (Math.abs(rvViewport.scrollLeft - left) > 2) {
+                rvViewport.scrollLeft = left;
+                rvSync();
+              }
+            }, 700);
+          }
         });
         rvDots.appendChild(dot);
       });
@@ -409,6 +417,11 @@
     var rvScroll = function (dir) {
       var start = rvViewport.scrollLeft;
       var delta = dir * rvStep();
+      if (reduceMotion) {
+        rvViewport.scrollLeft = start + delta;
+        rvSync();
+        return;
+      }
       rvViewport.scrollBy({ left: delta, behavior: "smooth" });
       /* fallback: если плавная прокрутка не сработала (фоновая вкладка, старый браузер) */
       setTimeout(function () {
@@ -505,28 +518,20 @@
   });
 
   /* --- request buttons: prefill the form --- */
-  var fieldModel = document.getElementById("fieldModel");
   var fieldMessage = document.getElementById("fieldMessage");
   var form = document.getElementById("contactForm");
   document.querySelectorAll("[data-request]").forEach(function (btn) {
     btn.addEventListener("click", function () {
       var name = btn.getAttribute("data-request");
       showFormPanel("contact");
-      if (fieldModel) {
-        var found = false;
-        Array.prototype.forEach.call(fieldModel.options, function (opt) {
-          if (opt.value === name || opt.textContent === name) { fieldModel.value = opt.value || opt.textContent; found = true; }
-        });
-        if (!found) fieldModel.value = "";
-      }
       if (fieldMessage && !fieldMessage.value.trim()) {
         fieldMessage.value = "Здравствуйте! Интересует «" + name + "». Пожалуйста, рассчитайте стоимость.";
       }
-      document.getElementById("contacts").scrollIntoView({ behavior: "smooth" });
+      document.getElementById("contacts").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
       setTimeout(function () {
         var nameInput = document.getElementById("fieldName");
         if (nameInput) nameInput.focus({ preventScroll: true });
-      }, 600);
+      }, reduceMotion ? 0 : 600);
     });
   });
 
@@ -634,7 +639,6 @@
     var payload = {
       name: nameInput.value.trim(),
       phone: phoneInput.value.trim(),
-      model: fieldModel ? fieldModel.value : "",
       message: fieldMessage ? fieldMessage.value.trim() : "",
       consent: true,
       notifyManager: !!(cfg.forms && cfg.forms.notifyManager),

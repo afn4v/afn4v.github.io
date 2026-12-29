@@ -6,14 +6,12 @@
     email: "afn4v@mail.ru",
     phone: "+7 (991) 110-92-75",
     site: {
-      url: "https://your-domain.ru",
-      canonicalPath: "/",
-      ogImagePath: "/assets/images/og-image.jpg"
+      url: "https://afn4v.github.io"
     },
     contacts: {
-      telegram: "https://t.me/your_telegram",
+      telegram: "https://t.me/afn4v",
       whatsapp: "https://wa.me/79911109275",
-      max: "https://max.ru/your_max"
+      max: "https://max.ru/u/f9LHodD0cOJUKVZlmicA7D6JmQvaKG5pF3UxJzJ7D3vv8TehNF7C0Qa7_Ho"
     },
     integrations: {
       yandexMetrikaId: "XXXXXXXX",
@@ -41,12 +39,12 @@
       warrantyYears: 1
     },
     projects: [
-      { id: "greenhouse", title: "Система климат-контроля теплицы", price: 85000, currency: "RUB", term: "7–10 дней", platform: "ESP32" },
-      { id: "water-intake", title: "Водозаборные сооружения: скважины и насосные установки", price: 240000, currency: "RUB", term: "14–21 день", platform: "ESP32" },
-      { id: "monitoring", title: "Система мониторинга и дашборда", price: 120000, currency: "RUB", term: "10–14 дней", platform: "Raspberry Pi" },
-      { id: "irrigation", title: "Автополив огорода и сада", price: 32000, currency: "RUB", term: "5–7 дней", platform: "Arduino" },
-      { id: "security", title: "Система контроля и охраны", price: 130000, currency: "RUB", term: "10–14 дней", platform: "Raspberry Pi" },
-      { id: "thermostat", title: "Интеллектуальный термостат", price: 55000, currency: "RUB", term: "5–7 дней", platform: "ESP32" }
+      { id: "greenhouse", title: "Система климат-контроля теплицы", price: 85000, currency: "RUB", term: "15–25 дней", platform: "ESP32" },
+      { id: "water-intake", title: "Водозаборные сооружения: скважины и насосные установки", price: 240000, currency: "RUB", term: "20–30 дней", platform: "ESP32" },
+      { id: "monitoring", title: "Система мониторинга и дашборда", price: 120000, currency: "RUB", term: "10–15 дней", platform: "Raspberry Pi" },
+      { id: "irrigation", title: "Автополив огорода и сада", price: 32000, currency: "RUB", term: "10–15 дней", platform: "Arduino" },
+      { id: "security", title: "Система контроля и охраны", price: 130000, currency: "RUB", term: "15–20 дней", platform: "Raspberry Pi" },
+      { id: "thermostat", title: "Интеллектуальный термостат", price: 55000, currency: "RUB", term: "10–15 дней", platform: "ESP32" }
     ]
   };
 
@@ -130,9 +128,6 @@
       script.textContent = text
         .replace(/__EMAIL__/g, config.email)
         .replace(/__PHONE_SCHEMA__/g, phoneSchema)
-        .replace(/__SITE_URL__/g, siteUrl)
-        .replace(/__PROJECTS__/g, String(config.stats.projects))
-        .replace(/__SPHERES__/g, String(config.stats.spheres))
         .replace(/__WARRANTY_PERIOD__/g, config.stats.warrantyYears + " год");
     });
   }
@@ -166,10 +161,13 @@
     if (!config.projects || !config.projects.length) return;
     if (document.querySelector('script[data-edentek-projects-schema]')) return;
     var items = config.projects.map(function (project) {
-      return {
+      var item = {
         "@type": "Service",
         "name": project.title,
         "serviceType": project.title,
+        "description": project.title +
+          (project.term ? ". Срок выполнения: " + project.term : "") +
+          (project.platform ? ". Платформа: " + project.platform : ""),
         "provider": { "@type": "Organization", "name": "EDENTEK", "url": siteUrl || undefined },
         "areaServed": "RU",
         "offers": {
@@ -180,6 +178,8 @@
           "url": siteUrl ? siteUrl + "/#projects" : undefined
         }
       };
+      if (project.id && siteUrl) item["@id"] = siteUrl + "/#service-" + project.id;
+      return item;
     });
     var script = document.createElement("script");
     script.type = "application/ld+json";
@@ -202,6 +202,5 @@
     init();
   }
 
-  window.EDENTEK_APPLY_CONFIG = applyConfig;
   window.EDENTEK_TRACK_GOAL = trackGoal;
 })();
